@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Grind — кофейня в Минске</title>
+<meta name="description" content="Кофейня Daily Grind: свежая обжарка, завтраки, десерты. Минск, ул. Примерная 12. Открывемся в 8:00.">
+<style>
+:root{
+  --bg:#171310; --bg2:#1d1814; --card:#221b15; --line:rgba(255,255,255,.10);
+  --text:#f1e8da; --dim:#a89a8a; --accent:#c8956c; --accent2:#e4c9a8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+/* ===== фон с кружкой ===== */
+#cup-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}
+#cup-stage svg{width:min(46vw,340px);opacity:.9}
+.steam path{stroke:#d8cdbc;stroke-width:3;fill:none;stroke-linecap:round;opacity:0;transition:opacity 1s}
+.hot .steam path{animation:rise 2.6s ease-in-out infinite}
+.hot .steam path:nth-child(2){animation-delay:.9s}
+.hot .steam path:nth-child(3){animation-delay:1.7s}
+.hot .steam path{opacity:.35}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}35%{opacity:.4}100%{transform:translateY(-22px);opacity:0}}
+.wave{animation:sway 3.2s linear infinite}
+@keyframes sway{to{transform:translateX(-160px)}}
+#pct{font:12px/1 Arial,sans-serif;fill:#8a7a68;letter-spacing:2px}
+/* ===== контент ===== */
+main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 20px}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;position:sticky;top:0;background:rgba(23,19,16,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:3px;color:var(--text);text-decoration:none}
+.brand b{color:var(--accent)}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px}
+nav a:hover{color:var(--text)}
+section{padding:110px 0}
+.card{background:rgba(29,24,20,.92);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.kicker{font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(30px,5.4vw,44px);line-height:1.12;font-weight:400}
+h2{font-size:26px;font-weight:400;margin-bottom:14px}
+p.sub{color:var(--dim);margin-top:12px;line-height:1.6;font-size:15px}
+.btn{display:inline-block;margin-top:22px;background:var(--accent);color:#1b140e;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;padding:13px 26px;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+/* меню */
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.menu-item:last-child{border-bottom:none}
+.menu-item .dots{flex:1;border-bottom:1px dotted rgba(255,255,255,.18);transform:translateY(-4px)}
+.menu-item .price{color:var(--accent2);white-space:nowrap}
+.menu-item small{display:block;color:var(--dim);font-family:Arial,sans-serif;font-size:12px;margin-top:2px}
+/* факты */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.facts div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.facts b{display:block;font-size:20px;color:var(--accent2)}
+.facts span{font-family:Arial,sans-serif;font-size:11px;color:var(--dim);letter-spacing:1px}
+footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-family:Arial,sans-serif;font-size:12px;padding:40px 0 50px}
+footer a{color:var(--accent)}
+@media (max-width:640px){
+  #cup-stage svg{width:64vw}
+  section{padding:80px 0}
+  .facts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- фоновая кружка: наполняется по мере прокрутки -->
+<div id="cup-stage" aria-hidden="true">
+<svg viewBox="0 0 400 520" fill="none">
+  <defs>
+    <clipPath id="cupClip"><path d="M108 130 H292 L278 372 Q276 392 254 392 H146 Q124 392 122 372 Z"/></clipPath>
+    <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9683a"/><stop offset="1" stop-color="#5d3418"/>
+    </linearGradient>
+  </defs>
+  <!-- пар -->
+  <g class="steam" transform="translate(0,0)">
+    <path d="M165 96 C158 78 172 70 165 52"/>
+    <path d="M200 92 C192 72 208 62 200 42"/>
+    <path d="M235 96 C228 78 242 70 235 52"/>
+  </g>
+  <!-- ручка -->
+  <path d="M292 170 C344 168 348 250 288 258" stroke="#cbb9a2" stroke-width="16" stroke-linecap="round"/>
+  <!-- кофе (двигается группой по скроллу) -->
+  <g id="liquid" clip-path="url(#cupClip)">
+    <g class="wave-wrap">
+      <g class="wave">
+        <path d="M-160 140 Q-120 126 -80 140 T0 140 T80 140 T160 140 T240 140 T320 140 T400 140 T480 140 T560 140 L560 420 L-160 420 Z" fill="url(#cof)"/>
+      </g>
+    </g>
+  </g>
+  <!-- стенки кружки -->
+  <path d="M108 130 H292 L278 372 Q276 392 254 392 H146 Q124 392 122 372 Z" fill="rgba(255,255,255,0.05)" stroke="#cbb9a2" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="130" rx="92" ry="14" fill="rgba(255,255,255,0.08)" stroke="#cbb9a2" stroke-width="5"/>
+  <!-- блюдце -->
+  <ellipse cx="200" cy="428" rx="150" ry="22" fill="rgba(255,255,255,0.04)" stroke="#8a7a68" stroke-width="3"/>
+  <text id="pct" x="200" y="492" text-anchor="middle">КОФЕ 0%</text>
+</svg>
+</div>
+
+<header>
+  <a class="brand" href="#top">DAILY <b>GRIND</b></a>
+  <nav>
+    <a href="#menu">Меню</a>
+    <a href="#about">О нас</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section>
+    <div class="card">
+      <div class="kicker">Кофейня · Минск</div>
+      <h1>Кофе, ради которого хочется встать с утра</h1>
+      <p class="sub">Свежая обжарка каждую неделю, зерновой эспрессо, домашние десерты и завтраки до 13:00. Завариваем на воде с фильтрацией — вкус чистый, без горечи.</p>
+      <a class="btn" href="#contact">Забронировать столик</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="card">
+      <div class="kicker">Меню</div>
+      <h2>Что варим</h2>
+      <div class="menu-item"><span>Эспрессо<small>двойной помол, 30 мл</small></span><span class="dots"></span><span class="price">4,20 р.</span></div>
+      <div class="menu-item"><span>Капучино<small>на зерновом эспрессо</small></span><span class="dots"></span><span class="price">6,50 р.</span></div>
+      <div class="menu-item"><span>Латте на овсяном<small>без лактозы</small></span><span class="dots"></span><span class="price">7,90 р.</span></div>
+      <div class="menu-item"><span>Фильтр V60<small>спешелти-зерно недели</small></span><span class="dots"></span><span class="price">7,00 р.</span></div>
+      <div class="menu-item"><span>Раф лавандовый<small>фирменный</small></span><span class="dots"></span><span class="price">9,50 р.</span></div>
+      <div class="menu-item"><span>Круассан с миндалём<small>печём утром</small></span><span class="dots"></span><span class="price">5,80 р.</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card">
+      <div class="kicker">О нас</div>
+      <h2>Маленькая кофейня с большими принципами</h2>
+      <p class="sub">Мы обжариваем зерно сами, поэтому кофе попадает в чашку не старше 14 дней. Бариста знают постоянных гостей по именам, а собака у входа — официальная звезда кофейни.</p>
+      <div class="facts">
+        <div><b>14</b><span>ДНЕЙ СВЕЖЕСТИ</span></div>
+        <div><b>6</b><span>СОРТОВ ЗЕРНА</span></div>
+        <div><b>8:00</b><span>ОТКРЫТИЕ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <div class="kicker">Контакты</div>
+      <h2>Приходите на аромат</h2>
+      <p class="sub">Минск, ул. Примерная, 12 · ежедневно 8:00–22:00<br>Телефон: +375 (29) 000-00-00<br>Instagram и Telegram: @dailygrind.by</p>
+      <a class="btn" href="tel:+375290000000">Позвонить</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Daily Grind · Демо-сайт: <a href="https://aa-web-studio.github.io/portfolio.html">MV Studio</a></footer>
+
+<script>
+(function(){
+  var liquid=document.getElementById('liquid'), stage=document.getElementById('cup-stage'), pct=document.getElementById('pct');
+  var TOP=270, BOTTOM=10;                // уровень кофе: TOP=пусто, BOTTOM=полный
+  var raf=false;
+  function update(){
+    raf=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    p=p*p*(3-2*p);                        // плавный easing
+    var y=TOP-(TOP-BOTTOM)*p;
+    liquid.setAttribute('transform','translate(0 '+y.toFixed(1)+')');
+    pct.textContent='КОФЕ '+Math.round(p*100)+'%';
+    stage.classList.toggle('hot',p>0.55);
+  }
+  window.addEventListener('scroll',function(){ if(!raf){raf=true;requestAnimationFrame(update);} },{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+</body>
+</html>
