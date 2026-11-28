@@ -3,50 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Grind — кофейня в Минске</title>
-<meta name="description" content="Кофейня Daily Grind: свежая обжарка, завтраки, десерты. Минск, ул. Примерная 12. Открывемся в 8:00.">
+<title>Daily Grind — кофейня и магазин кофе в Минске</title>
+<meta name="description" content="Daily Grind: обжариваем зерно сами. Магазин кофе, меню кофейни, доставка по Минску. Минск, ул. Примерная 12.">
 <style>
 :root{
-  --bg:#171310; --bg2:#1d1814; --card:#221b15; --line:rgba(255,255,255,.10);
+  --bg:#171310; --card:#221b15; --line:rgba(255,255,255,.10);
   --text:#f1e8da; --dim:#a89a8a; --accent:#c8956c; --accent2:#e4c9a8;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-/* ===== фон с кружкой ===== */
+/* ================= фон: струя + кружка ================= */
 #cup-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}
-#cup-stage svg{width:min(46vw,340px);opacity:.9}
-.steam path{stroke:#d8cdbc;stroke-width:3;fill:none;stroke-linecap:round;opacity:0;transition:opacity 1s}
+#cup-stage svg{width:min(44vw,330px);opacity:.95}
+.stream{opacity:0;transition:opacity .35s}
+.pouring .stream{opacity:1}
+.stream rect{animation:none}
+.pouring .stream rect{animation:stream-flow .5s linear infinite}
+@keyframes stream-flow{to{transform:translateY(14px)}}
+.steam path{stroke:#d8cdbc;stroke-width:3;fill:none;stroke-linecap:round;opacity:0}
 .hot .steam path{animation:rise 2.6s ease-in-out infinite}
 .hot .steam path:nth-child(2){animation-delay:.9s}
 .hot .steam path:nth-child(3){animation-delay:1.7s}
-.hot .steam path{opacity:.35}
 @keyframes rise{0%{transform:translateY(6px);opacity:0}35%{opacity:.4}100%{transform:translateY(-22px);opacity:0}}
 .wave{animation:sway 3.2s linear infinite}
 @keyframes sway{to{transform:translateX(-160px)}}
 #pct{font:12px/1 Arial,sans-serif;fill:#8a7a68;letter-spacing:2px}
-/* ===== контент ===== */
-main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 20px}
-header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;position:sticky;top:0;background:rgba(23,19,16,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.brand{font-size:20px;letter-spacing:3px;color:var(--text);text-decoration:none}
+/* ================= шапка ================= */
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;background:rgba(23,19,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:3px;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand b{color:var(--accent)}
-nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 nav a{color:var(--dim);text-decoration:none;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px}
 nav a:hover{color:var(--text)}
-section{padding:110px 0}
-.card{background:rgba(29,24,20,.92);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#cart-btn{position:relative;background:var(--accent);color:#1b140e;border:none;border-radius:999px;padding:10px 18px;font-family:Arial,sans-serif;font-weight:bold;font-size:13px;cursor:pointer;white-space:nowrap}
+#cart-count{position:absolute;top:-7px;right:-7px;background:#e4c9a8;color:#1b140e;font-size:11px;font-weight:bold;min-width:20px;height:20px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 5px}
+#cart-count.show{display:flex}
+/* ================= контент ================= */
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.card{background:rgba(29,24,20,.94);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero-card{text-align:center;padding:60px 30px}
 .kicker{font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-h1{font-size:clamp(30px,5.4vw,44px);line-height:1.12;font-weight:400}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;font-weight:400}
 h2{font-size:26px;font-weight:400;margin-bottom:14px}
 p.sub{color:var(--dim);margin-top:12px;line-height:1.6;font-size:15px}
-.btn{display:inline-block;margin-top:22px;background:var(--accent);color:#1b140e;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;padding:13px 26px;border-radius:999px}
+.btn{display:inline-block;margin-top:22px;background:var(--accent);color:#1b140e;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;font-size:14px;padding:13px 26px;border-radius:999px;border:none;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
-/* меню */
-.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
-.menu-item:last-child{border-bottom:none}
-.menu-item .dots{flex:1;border-bottom:1px dotted rgba(255,255,255,.18);transform:translateY(-4px)}
-.menu-item .price{color:var(--accent2);white-space:nowrap}
-.menu-item small{display:block;color:var(--dim);font-family:Arial,sans-serif;font-size:12px;margin-top:2px}
+.btn-ghost{background:transparent;color:var(--accent2);border:1px solid var(--line)}
+/* ================= магазин ================= */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+#q{flex:1;min-width:180px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:11px 18px;font-family:Arial,sans-serif;font-size:14px;outline:none}
+#q:focus{border-color:var(--accent)}
+#sort{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:11px 16px;font-family:Arial,sans-serif;font-size:13px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;color:var(--dim);padding:8px 16px;font-family:Arial,sans-serif;font-size:12.5px;letter-spacing:.5px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1b140e;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.p-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;position:relative}
+.p-item:hover{transform:translateY(-3px);border-color:rgba(200,149,108,.5)}
+.p-item .badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#1b140e;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:1px;padding:4px 9px;border-radius:999px}
+.p-item svg{width:100%;height:130px;margin-bottom:10px}
+.p-name{font-size:16.5px;line-height:1.25}
+.p-cat{font-family:Arial,sans-serif;font-size:11px;color:var(--accent2);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.p-notes{font-family:Arial,sans-serif;font-size:12px;color:var(--dim);margin-top:6px;line-height:1.45;flex:1}
+.p-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.p-price{font-size:17px;color:var(--accent2)}
+.p-add{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-family:Arial,sans-serif;font-size:12px;cursor:pointer}
+.p-add:hover{background:var(--accent);color:#1b140e;border-color:var(--accent)}
+#no-results{display:none;text-align:center;color:var(--dim);font-family:Arial,sans-serif;padding:30px 0}
+/* ================= корзина ================= */
+#cart-drawer{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+#cart-drawer.open{display:flex}
+.cart-box{background:var(--bg2,#1d1814);width:min(560px,100%);border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:none;padding:26px;max-height:80vh;overflow-y:auto}
+.cart-box h3{font-weight:400;font-size:22px;margin-bottom:16px}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-family:Arial,sans-serif;font-size:14px}
+.cart-line .x{cursor:pointer;color:var(--dim);padding:0 6px}
+.cart-line .x:hover{color:#e08585}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;margin:16px 0}
+.cart-total b{color:var(--accent2)}
+.cart-empty{color:var(--dim);font-family:Arial,sans-serif;font-size:14px;padding:14px 0}
+/* тост */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent);color:#1b140e;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:11px 22px;border-radius:999px;z-index:30;transition:transform .3s;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
 /* факты */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .facts div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
@@ -55,77 +95,113 @@ p.sub{color:var(--dim);margin-top:12px;line-height:1.6;font-size:15px}
 footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-family:Arial,sans-serif;font-size:12px;padding:40px 0 50px}
 footer a{color:var(--accent)}
 @media (max-width:640px){
-  #cup-stage svg{width:64vw}
-  section{padding:80px 0}
+  #cup-stage svg{width:70vw;opacity:.55}
+  section{padding:52px 0}
   .facts{grid-template-columns:1fr 1fr}
+  .hero-card{padding:44px 22px}
 }
 </style>
 </head>
 <body>
 
-<!-- фоновая кружка: наполняется по мере прокрутки -->
+<!-- фон: струя сверху + кружка -->
 <div id="cup-stage" aria-hidden="true">
-<svg viewBox="0 0 400 520" fill="none">
+<svg viewBox="0 0 400 560" fill="none">
   <defs>
-    <clipPath id="cupClip"><path d="M108 130 H292 L278 372 Q276 392 254 392 H146 Q124 392 122 372 Z"/></clipPath>
+    <clipPath id="cupClip"><path d="M104 218 H296 L280 428 Q277 452 250 452 H150 Q123 452 120 428 Z"/></clipPath>
     <linearGradient id="cof" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a9683a"/><stop offset="1" stop-color="#5d3418"/>
+      <stop offset="0" stop-color="#b57342"/><stop offset="1" stop-color="#54301a"/>
+    </linearGradient>
+    <linearGradient id="cupBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4ead9" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#f4ead9" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#f4ead9" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="streamG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4f26"/><stop offset="1" stop-color="#b57342"/>
     </linearGradient>
   </defs>
+
+  <!-- струя сверху -->
+  <g class="stream">
+    <rect x="188" y="0" width="24" height="230" fill="url(#streamG)" opacity=".85"/>
+    <rect x="196" y="0" width="7" height="230" fill="#d9a06a" opacity=".8">
+      <animate attributeName="y" values="-230;0" dur=".5s" repeatCount="indefinite"/>
+    </rect>
+    <ellipse cx="200" cy="230" rx="26" ry="8" fill="#b57342" opacity=".8"/>
+  </g>
+
   <!-- пар -->
-  <g class="steam" transform="translate(0,0)">
-    <path d="M165 96 C158 78 172 70 165 52"/>
-    <path d="M200 92 C192 72 208 62 200 42"/>
-    <path d="M235 96 C228 78 242 70 235 52"/>
+  <g class="steam">
+    <path d="M160 186 C152 168 168 160 160 140"/>
+    <path d="M200 182 C191 162 209 152 200 130"/>
+    <path d="M240 186 C232 168 248 160 240 140"/>
   </g>
+
   <!-- ручка -->
-  <path d="M292 170 C344 168 348 250 288 258" stroke="#cbb9a2" stroke-width="16" stroke-linecap="round"/>
-  <!-- кофе (двигается группой по скроллу) -->
+  <path d="M296 268 C356 264 362 356 292 366" stroke="#e8dcc8" stroke-width="15" stroke-linecap="round" opacity=".9"/>
+  <path d="M296 276 C342 273 346 344 292 356" stroke="#171310" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+
+  <!-- кофе -->
   <g id="liquid" clip-path="url(#cupClip)">
-    <g class="wave-wrap">
-      <g class="wave">
-        <path d="M-160 140 Q-120 126 -80 140 T0 140 T80 140 T160 140 T240 140 T320 140 T400 140 T480 140 T560 140 L560 420 L-160 420 Z" fill="url(#cof)"/>
-      </g>
+    <g class="wave">
+      <path d="M-160 226 Q-120 212 -80 226 T0 226 T80 226 T160 226 T240 226 T320 226 T400 226 T480 226 T560 226 L560 500 L-160 500 Z" fill="url(#cof)"/>
+      <path d="M-160 232 Q-120 222 -80 232 T0 232 T80 232 T160 232 T240 232 T320 232 T400 232 T480 232 T560 232 L560 500 L-160 500 Z" fill="#3d2312" opacity=".55"/>
     </g>
+    <!-- блик на кофе -->
+    <ellipse cx="160" cy="300" rx="46" ry="10" fill="#e8b87c" opacity=".12"/>
   </g>
-  <!-- стенки кружки -->
-  <path d="M108 130 H292 L278 372 Q276 392 254 392 H146 Q124 392 122 372 Z" fill="rgba(255,255,255,0.05)" stroke="#cbb9a2" stroke-width="7" stroke-linejoin="round"/>
-  <ellipse cx="200" cy="130" rx="92" ry="14" fill="rgba(255,255,255,0.08)" stroke="#cbb9a2" stroke-width="5"/>
+
+  <!-- стекло/стенки чашки -->
+  <path d="M104 218 H296 L280 428 Q277 452 250 452 H150 Q123 452 120 428 Z" fill="url(#cupBody)" stroke="#e8dcc8" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="218" rx="96" ry="15" fill="rgba(255,255,255,0.07)" stroke="#e8dcc8" stroke-width="5"/>
+  <path d="M128 240 L138 420" stroke="#ffffff" stroke-width="5" opacity=".14" stroke-linecap="round"/>
+  <path d="M262 244 L256 400" stroke="#ffffff" stroke-width="4" opacity=".1" stroke-linecap="round"/>
+
   <!-- блюдце -->
-  <ellipse cx="200" cy="428" rx="150" ry="22" fill="rgba(255,255,255,0.04)" stroke="#8a7a68" stroke-width="3"/>
-  <text id="pct" x="200" y="492" text-anchor="middle">КОФЕ 0%</text>
+  <ellipse cx="200" cy="486" rx="158" ry="24" fill="rgba(255,255,255,0.045)" stroke="#8a7a68" stroke-width="3"/>
+  <ellipse cx="200" cy="480" rx="120" ry="15" fill="rgba(255,255,255,0.03)" stroke="#6f6252" stroke-width="2"/>
+
+  <text id="pct" x="200" y="546" text-anchor="middle">КОФЕ 0%</text>
 </svg>
 </div>
 
 <header>
   <a class="brand" href="#top">DAILY <b>GRIND</b></a>
   <nav>
-    <a href="#menu">Меню</a>
+    <a href="#shop">Магазин</a>
     <a href="#about">О нас</a>
     <a href="#contact">Контакты</a>
   </nav>
+  <button id="cart-btn">Корзина<span id="cart-count">0</span></button>
 </header>
 
 <main id="top">
   <section>
-    <div class="card">
-      <div class="kicker">Кофейня · Минск</div>
+    <div class="card hero-card">
+      <div class="kicker">Кофейня и магазин · Минск</div>
       <h1>Кофе, ради которого хочется встать с утра</h1>
-      <p class="sub">Свежая обжарка каждую неделю, зерновой эспрессо, домашние десерты и завтраки до 13:00. Завариваем на воде с фильтрацией — вкус чистый, без горечи.</p>
-      <a class="btn" href="#contact">Забронировать столик</a>
+      <p class="sub">Обжариваем зерно сами — оно попадает в чашку не старше 14 дней. Листай вниз: пока чаша наполняется, выбирай свой кофе в магазине.</p>
+      <a class="btn" href="#shop">Выбрать кофе</a>
     </div>
   </section>
 
-  <section id="menu">
+  <section id="shop">
     <div class="card">
-      <div class="kicker">Меню</div>
-      <h2>Что варим</h2>
-      <div class="menu-item"><span>Эспрессо<small>двойной помол, 30 мл</small></span><span class="dots"></span><span class="price">4,20 р.</span></div>
-      <div class="menu-item"><span>Капучино<small>на зерновом эспрессо</small></span><span class="dots"></span><span class="price">6,50 р.</span></div>
-      <div class="menu-item"><span>Латте на овсяном<small>без лактозы</small></span><span class="dots"></span><span class="price">7,90 р.</span></div>
-      <div class="menu-item"><span>Фильтр V60<small>спешелти-зерно недели</small></span><span class="dots"></span><span class="price">7,00 р.</span></div>
-      <div class="menu-item"><span>Раф лавандовый<small>фирменный</small></span><span class="dots"></span><span class="price">9,50 р.</span></div>
-      <div class="menu-item"><span>Круассан с миндалём<small>печём утром</small></span><span class="dots"></span><span class="price">5,80 р.</span></div>
+      <div class="kicker">Магазин</div>
+      <h2>Каталог кофе</h2>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Найти кофе: «эфиопия», «раф», «дрип»…" autocomplete="off">
+        <select id="sort">
+          <option value="pop">Популярные</option>
+          <option value="price_asc">Цена ↑</option>
+          <option value="price_desc">Цена ↓</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <div id="no-results">Ничего не нашли. Попробуй другое слово — например «бразилия» или «кения».</div>
     </div>
   </section>
 
@@ -133,10 +209,10 @@ footer a{color:var(--accent)}
     <div class="card">
       <div class="kicker">О нас</div>
       <h2>Маленькая кофейня с большими принципами</h2>
-      <p class="sub">Мы обжариваем зерно сами, поэтому кофе попадает в чашку не старше 14 дней. Бариста знают постоянных гостей по именам, а собака у входа — официальная звезда кофейни.</p>
+      <p class="sub">Обжариваем двумя барабанами, дуем в пакет с клапаном и подписываем дату обжарки на каждой пачке. Бариста знают постоянных гостей по именам, а такса у входа — официальный встречающий.</p>
       <div class="facts">
         <div><b>14</b><span>ДНЕЙ СВЕЖЕСТИ</span></div>
-        <div><b>6</b><span>СОРТОВ ЗЕРНА</span></div>
+        <div><b>24</b><span>ПОЗИЦИИ В МАГАЗИНЕ</span></div>
         <div><b>8:00</b><span>ОТКРЫТИЕ</span></div>
       </div>
     </div>
@@ -146,7 +222,7 @@ footer a{color:var(--accent)}
     <div class="card">
       <div class="kicker">Контакты</div>
       <h2>Приходите на аромат</h2>
-      <p class="sub">Минск, ул. Примерная, 12 · ежедневно 8:00–22:00<br>Телефон: +375 (29) 000-00-00<br>Instagram и Telegram: @dailygrind.by</p>
+      <p class="sub">Минск, ул. Примерная, 12 · ежедневно 8:00–22:00<br>Телефон: +375 (29) 000-00-00<br>Доставка по Минску — в день заказа</p>
       <a class="btn" href="tel:+375290000000">Позвонить</a>
     </div>
   </section>
@@ -154,25 +230,162 @@ footer a{color:var(--accent)}
 
 <footer>© 2026 Daily Grind · Демо-сайт: <a href="https://aa-web-studio.github.io/portfolio.html">MV Studio</a></footer>
 
+<div id="cart-drawer"><div class="cart-box">
+  <h3>Корзина</h3>
+  <div id="cart-lines"></div>
+  <div class="cart-total"><span>Итого</span><b id="cart-total">0,00 р.</b></div>
+  <button class="btn" id="order-tg" style="width:100%">Заказать в Telegram</button>
+</div></div>
+<div id="toast">Добавлено в корзину</div>
+
 <script>
-(function(){
-  var liquid=document.getElementById('liquid'), stage=document.getElementById('cup-stage'), pct=document.getElementById('pct');
-  var TOP=270, BOTTOM=10;                // уровень кофе: TOP=пусто, BOTTOM=полный
-  var raf=false;
-  function update(){
-    raf=false;
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-    p=p*p*(3-2*p);                        // плавный easing
-    var y=TOP-(TOP-BOTTOM)*p;
-    liquid.setAttribute('transform','translate(0 '+y.toFixed(1)+')');
-    pct.textContent='КОФЕ '+Math.round(p*100)+'%';
-    stage.classList.toggle('hot',p>0.55);
+/* ============ данные ============ */
+var CATS=[["all","Всё"],["grain","Зерно"],["ground","Молотый"],["drip","Дрипы"],["caps","Капсулы"]];
+var CATN={grain:"Зерно",ground:"Молотый",drip:"Дрипы",caps:"Капсулы"};
+var P=[
+ {n:"Эфиопия Иргачеффе",c:"grain",p:28.5,w:"250 г",notes:"Жасмин, бергамот, персик · светлая обжарка",pop:98,b:"#c8956c",bad:1},
+ {n:"Колумбия Уила Супремо",c:"grain",p:24.0,w:"250 г",notes:"Карамель, красное яблоко, какао · средняя",pop:91,b:"#a9683a"},
+ {n:"Бразилия Сантос",c:"grain",p:19.5,w:"250 г",notes:"Ореховый шоколад, миндаль · тёмная",pop:88,b:"#8a4f26"},
+ {n:"Кения Гичатху AA",c:"grain",p:32.0,w:"250 г",notes:"Смородина, томат, тростник · светлая",pop:84,b:"#b57342",bad:1},
+ {n:"Гватемала Антигуа",c:"grain",p:26.0,w:"250 г",notes:"Тёмный шоколад, специи, апельсин",pop:76,b:"#9c5c2e"},
+ {n:"Коста-Рика Тарразу",c:"grain",p:29.0,w:"250 г",notes:"Мёд, абрикос, чёрный чай",pop:71,b:"#c88a54"},
+ {n:"Индонезия Мандинг",c:"grain",p:27.0,w:"250 г",notes:"Кедр, табак, чернослив · тёмная",pop:64,b:"#7a4520"},
+ {n:"Эспрессо-бленд «Смена»",c:"grain",p:21.0,w:"1 кг",notes:"Бразилия + Индия · под молоко",pop:95,b:"#8a5a34",bad:1},
+ {n:"Колумбия молотый",c:"ground",p:23.0,w:"250 г",notes:"Помол под турку и фильтр",pop:80,b:"#a9683a"},
+ {n:"Бразилия молотый",c:"ground",p:18.5,w:"250 г",notes:"Мягкий, под чашку и френч",pop:73,b:"#8a4f26"},
+ {n:"Италия классик молотый",c:"ground",p:20.0,w:"250 г",notes:"Плотный, для гейзерной кофеварки",pop:69,b:"#9c5c2e"},
+ {n:"Турка по-восточному",c:"ground",p:17.0,w:"200 г",notes:"Тёмная обжарка, помол в пыль",pop:61,b:"#7a4520"},
+ {n:"Дрип-пакет «Утро»",c:"drip",p:4.5,w:"1 шт",notes:"Эфиопия · просто залей водой",pop:93,b:"#c8956c",bad:1},
+ {n:"Дрип-пакет «День»",c:"drip",p:4.5,w:"1 шт",notes:"Колумбия · сбалансированный",pop:85,b:"#a9683a"},
+ {n:"Дрип-пакет «Вечер»",c:"drip",p:5.0,w:"1 шт",notes:"Бразилия декаф · без кофеина",pop:74,b:"#8a6a4a"},
+ {n:"Набор дрипов «7 дней»",c:"drip",p:27.0,w:"7 шт",notes:"Неделя разных сортов в подарке",pop:89,b:"#b57342",bad:1},
+ {n:"Капсулы Эспрессо ×10",c:"caps",p:18.0,w:"10 шт",notes:"Совместимы с Nespresso",pop:82,b:"#9c5c2e"},
+ {n:"Капсулы Лунго ×10",c:"caps",p:18.0,w:"10 шт",notes:"Мягкий lungo, крем плотный",pop:70,b:"#8a5a34"},
+ {n:"Капсулы Декаф ×10",c:"caps",p:19.0,w:"10 шт",notes:"Вкус вечером — без сна до утра",pop:58,b:"#7a5230"},
+ {n:"Подписка «Кофе месяца»",c:"grain",p:89.0,w:"4×250 г",notes:"4 разных сорта каждый месяц",pop:97,b:"#c8956c",bad:1},
+ {n:"Холодный фильтр-концентрат",c:"drip",p:22.0,w:"500 мл",notes:"Кладёт лёд, молоко, тоник",pop:66,b:"#6f8a5a"},
+ {n:"Матча церемониальная",c:"ground",p:35.0,w:"50 г",notes:"Удзи, Япония · венчик в подарок",pop:77,b:"#7a8a4a",bad:1},
+ {n:"Какао с перцем",c:"ground",p:16.0,w:"200 г",notes:"Горькое какао, чили, корица",pop:55,b:"#8a4f26"},
+ {n:"Цикорий «Бабушкин»",c:"ground",p:9.0,w:"200 г",notes:"Без кофеина · с детства знаком",pop:48,b:"#a98a5a"}
+];
+/* ============ рендер каталога ============ */
+var curCat="all", curSort="pop";
+function bagSVG(p){
+  var c=p.b;
+  return '<svg viewBox="0 0 120 100" fill="none">'
+   +'<path d="M28 22 Q28 10 40 10 H80 Q92 10 92 22 L88 84 Q87 92 78 92 H42 Q33 92 32 84 Z" fill="'+c+'" opacity=".9"/>'
+   +'<path d="M28 22 Q28 10 40 10 H80 Q92 10 92 22 L88 84 Q87 92 78 92 H42 Q33 92 32 84 Z" stroke="rgba(0,0,0,.35)" stroke-width="2"/>'
+   +'<rect x="24" y="8" width="72" height="10" rx="4" fill="rgba(0,0,0,.3)"/>'
+   +'<rect x="36" y="38" width="48" height="30" rx="6" fill="rgba(255,255,255,.92)"/>'
+   +'<text x="60" y="52" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="bold" fill="#4a3826">DAILY</text>'
+   +'<text x="60" y="62" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="bold" fill="#4a3826">GRIND</text>'
+   +'<ellipse cx="60" cy="10" rx="34" ry="5" fill="rgba(0,0,0,.25)"/>'
+   +'</svg>';
+}
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var list=[];
+  for(var i=0;i<P.length;i++){
+    var x=P[i];
+    if(curCat!=="all"&&x.c!==curCat) continue;
+    if(q&&(x.n+" "+x.notes+" "+(CATN[x.c]||"")).toLowerCase().indexOf(q)<0) continue;
+    list.push(x);
   }
-  window.addEventListener('scroll',function(){ if(!raf){raf=true;requestAnimationFrame(update);} },{passive:true});
-  window.addEventListener('resize',update);
-  update();
-})();
+  if(curSort==="price_asc") list.sort(function(a,b){return a.p-b.p});
+  else if(curSort==="price_desc") list.sort(function(a,b){return b.p-a.p});
+  else if(curSort==="name") list.sort(function(a,b){return a.n.localeCompare(b.n,"ru")});
+  else list.sort(function(a,b){return b.pop-a.pop});
+  var g=document.getElementById('grid');
+  var h="";
+  for(var j=0;j<list.length;j++){
+    var y=list[j];
+    h+='<div class="p-item">'+(y.bad?'<span class="badge">ХИТ</span>':'')
+     +bagSVG(y)
+     +'<div class="p-name">'+y.n+'</div>'
+     +'<div class="p-cat">'+(CATN[y.c]||"")+' · '+y.w+'</div>'
+     +'<div class="p-notes">'+y.notes+'</div>'
+     +'<div class="p-bottom"><span class="p-price">'+y.p.toFixed(2)+' р.</span>'
+     +'<button class="p-add" data-n="'+y.n.replace(/"/g,'&quot;')+'" data-p="'+y.p+'">В корзину</button></div></div>';
+  }
+  g.innerHTML=h;
+  document.getElementById('no-results').style.display=list.length?"none":"block";
+  var sub=list.length+" позиц.";
+  document.title="Daily Grind — кофейня и магазин кофе в Минске";
+}
+function renderChips(){
+  var h="";
+  for(var i=0;i<CATS.length;i++){
+    var c=CATS[i];
+    h+='<button class="chip'+(curCat===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>';
+  }
+  document.getElementById('chips').innerHTML=h;
+}
+document.getElementById('chips').addEventListener('click',function(e){
+  var t=e.target.closest('.chip'); if(!t) return;
+  curCat=t.getAttribute('data-c'); renderChips(); render();
+});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+/* ============ корзина ============ */
+var cart=[];
+try{cart=JSON.parse(localStorage.getItem('dg_cart')||"[]")}catch(e){cart=[]}
+function saveCart(){localStorage.setItem('dg_cart',JSON.stringify(cart))}
+function drawCart(){
+  var n=0,s=0,h="";
+  for(var i=0;i<cart.length;i++){n+=cart[i].q;s+=cart[i].q*cart[i].p;
+    h+='<div class="cart-line"><span>'+cart[i].n+' × '+cart[i].q+'</span><span>'+(cart[i].q*cart[i].p).toFixed(2)+' р. <span class="x" data-i="'+i+'">✕</span></span></div>';}
+  document.getElementById('cart-lines').innerHTML=h||'<div class="cart-empty">Пока пусто. Добавь кофе из каталога.</div>';
+  document.getElementById('cart-total').textContent=s.toFixed(2)+' р.';
+  var cc=document.getElementById('cart-count');
+  cc.textContent=n; cc.className=n?'show':'';
+}
+document.getElementById('grid').addEventListener('click',function(e){
+  var t=e.target.closest('.p-add'); if(!t) return;
+  var n=t.getAttribute('data-n'),p=parseFloat(t.getAttribute('data-p'));
+  for(var i=0;i<cart.length;i++){if(cart[i].n===n){cart[i].q++;saveCart();drawCart();toast();return;}}
+  cart.push({n:n,p:p,q:1}); saveCart(); drawCart(); toast();
+});
+document.getElementById('cart-lines').addEventListener('click',function(e){
+  if(!e.target.classList.contains('x'))return;
+  cart.splice(parseInt(e.target.getAttribute('data-i'),10),1); saveCart(); drawCart();
+});
+document.getElementById('cart-btn').addEventListener('click',function(){document.getElementById('cart-drawer').classList.add('open')});
+document.getElementById('cart-drawer').addEventListener('click',function(e){if(e.target.id==='cart-drawer')e.target.classList.remove('open')});
+document.getElementById('order-tg').addEventListener('click',function(){
+  if(!cart.length){toast2('Сначала добавь кофе');return;}
+  var t='Здравствуйте! Хочу заказать в Daily Grind:%0A';
+  var s=0;
+  for(var i=0;i<cart.length;i++){t+='%E2%80%A2 '+encodeURIComponent(cart[i].n)+' × '+cart[i].q+' — '+(cart[i].q*cart[i].p).toFixed(2)+' р.%0A';s+=cart[i].q*cart[i].p;}
+  t+='%0AИтого: '+s.toFixed(2)+' р.';
+  window.open('https://t.me/Andrey_AlexandrovichAA?text='+t,'_blank');
+});
+var tmr=null;
+function toast(){var t=document.getElementById('toast');t.classList.add('show');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('show')},1600)}
+function toast2(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tmr);tmr=setTimeout(function(){t.textContent='Добавлено в корзину';t.classList.remove('show')},1600)}
+/* ============ кружка: налив по скроллу ============ */
+var liquid=document.getElementById('liquid'), stage=document.getElementById('cup-stage'), pct=document.getElementById('pct');
+var TOP=272, BOTTOM=14, pourTmr=null, raf=false;
+function update(){
+  raf=false;
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+  p=p*p*(3-2*p);
+  var y=TOP-(TOP-BOTTOM)*p;
+  liquid.setAttribute('transform','translate(0 '+y.toFixed(1)+')');
+  pct.textContent='КОФЕ '+Math.round(p*100)+'%';
+  stage.classList.toggle('hot',p>0.5);
+}
+window.addEventListener('scroll',function(){
+  if(!raf){raf=true;requestAnimationFrame(update)}
+  if(window.scrollY<(document.documentElement.scrollHeight-window.innerHeight)*0.97){
+    stage.classList.add('pouring');
+    clearTimeout(pourTmr);
+    pourTmr=setTimeout(function(){stage.classList.remove('pouring')},450);
+  }
+},{passive:true});
+window.addEventListener('resize',update);
+/* старт */
+renderChips(); render(); drawCart(); update();
 </script>
 </body>
 </html>
