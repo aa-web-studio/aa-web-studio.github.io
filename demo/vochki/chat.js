@@ -49,6 +49,7 @@
     '.vcw-m{max-width:82%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;white-space:pre-line}' +
     '.vcw-m.op{background:#fff;border:1px solid #e2eae5;color:#10241b;border-bottom-left-radius:4px;align-self:flex-start}' +
     '.vcw-m.me{background:#0e8a55;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}' +
+    '.vcw-typing{color:#5d6f66;font-style:italic}' +
     '.vcw-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px;background:#f5faf7}' +
     '.vcw-chip{border:1.5px solid #bcd9c9;background:#fff;color:#0b6a42;font-size:12px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer;transition:background .2s,color .2s}' +
     '.vcw-chip:hover{background:#0e8a55;border-color:#0e8a55;color:#fff}' +
@@ -113,6 +114,18 @@
     msgs.appendChild(m);
     msgs.scrollTop = msgs.scrollHeight;
   }
+  function addTyping() {
+    var m = document.createElement('div');
+    m.className = 'vcw-m op vcw-typing';
+    m.textContent = 'Оператор печатает…';
+    msgs.appendChild(m);
+    msgs.scrollTop = msgs.scrollHeight;
+    return m;
+  }
+  function replyWith(text) {
+    var t = addTyping();
+    setTimeout(function () { t.remove(); addOp(text); }, 900);
+  }
   function addActions() {
     var box = document.createElement('div');
     box.className = 'vcw-acts';
@@ -151,7 +164,7 @@
       c.textContent = item.q;
       c.addEventListener('click', function () {
         addMe(item.q);
-        setTimeout(function () { addOp(item.a); }, 500);
+        replyWith(item.a);
       });
       chips.appendChild(c);
     });
@@ -180,9 +193,9 @@
     addMe(text);
     input.value = '';
     setTimeout(function () {
-      addOp('Спасибо! Ваш вопрос принят: «' + text + '».\nСпециалист ответит в рабочее время (Пн–Пт 9:00–20:00). Чтобы получить ответ сразу — отправьте его в Viber или на почту:');
-      addActions();
-    }, 600);
+      replyWith('Спасибо! Ваш вопрос принят: «' + text + '».\nСпециалист ответит в рабочее время (Пн–Пт 9:00–20:00). Чтобы получить ответ сразу — отправьте его в Viber или на почту:');
+      setTimeout(addActions, 1500);
+    }, 300);
   });
 
   setTimeout(function () {
