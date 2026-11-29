@@ -3,38 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — VOCHKI.BY</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<title>Отзывы о магазине — VOCHKI.BY</title>
 <style>
-:root{{--bg:#f5f6f8;--panel:#fff;--text:#171b20;--dim:#5f6a75;--line:rgba(23,27,32,.12)}}
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.75}}
-.wrap{{max-width:820px;margin:0 auto;padding:0 20px}}
-header{{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}}
-.hbar{{display:flex;align-items:center;justify-content:space-between;height:64px}}
-.brand{{text-decoration:none;color:var(--text);font-size:20px;letter-spacing:1px}}
-.brand i{{font-style:normal;color:var(--dim)}}
-.back{{text-decoration:none;color:var(--dim);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:#fff}}
-.back:hover{{color:var(--text)}}
-h1{{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4.4vw,36px);letter-spacing:-.5px;margin:44px 0 22px;line-height:1.2}}
-.doc{{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;box-shadow:0 6px 22px rgba(23,27,32,.05);margin-bottom:50px}}
-.doc p{{font-size:14px;margin-bottom:14px}}
-.doc .rule{{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin-bottom:16px}}
-footer{{border-top:1px solid var(--line);padding:26px 0;margin-top:20px;color:var(--dim);font-size:12px;text-align:center}}
+:root{--ink:#2b2d31;--dim:#6b6e74;--line:#e3e1dd;--card:#ffffff;--acc:#8a8378}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1.65;
+background:linear-gradient(160deg,#f8f6f3 0%,#f0eeeb 35%,#f5f3f0 65%,#edebe8 100%);min-height:100vh}
+.bgveil{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;
+background:
+ radial-gradient(55% 38% at 12% 8%,rgba(255,255,255,.95),transparent 70%),
+ radial-gradient(45% 32% at 88% 25%,rgba(206,201,193,.30),transparent 72%),
+ radial-gradient(50% 42% at 45% 95%,rgba(255,255,255,.75),transparent 70%),
+ radial-gradient(30% 22% at 70% 60%,rgba(178,172,163,.18),transparent 75%)}
+header{position:sticky;top:0;z-index:10;background:rgba(251,250,248,.93);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;letter-spacing:3px;font-weight:bold;color:#33353a}
+.brand span{color:var(--acc)}
+.back{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;
+background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-family:Arial,sans-serif;white-space:nowrap}
+.back:hover{border-color:#bcb6ad}
+.doc{max-width:860px;margin:32px auto 60px;background:var(--card);border:1px solid var(--line);
+border-radius:18px;padding:44px 40px;box-shadow:0 24px 60px rgba(62,58,50,.09)}
+h1{font-size:30px;margin-bottom:26px;font-weight:normal;letter-spacing:.5px;color:#232529}
+h2{font-size:21px;margin:34px 0 12px;color:#3d3f43}
+h3{font-size:17px;margin:24px 0 8px;color:#4a4c50}
+h4{font-size:15px;margin:18px 0 6px;color:#55575b}
+p{margin:10px 0}
+ul{margin:10px 0 10px 22px}
+li{margin:6px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+strong{color:#1e2023}
+footer{border-top:1px solid var(--line);background:rgba(251,250,248,.92);text-align:center;padding:26px 20px;font-size:13px;color:var(--dim);font-family:Arial,sans-serif}
+@media(max-width:640px){.doc{margin:18px 12px 40px;padding:28px 20px;border-radius:14px}h1{font-size:24px}}
 </style>
 </head>
 <body>
-<header><div class="wrap hbar">
-  <a class="brand" href="index.html">VOCHKI<i>.BY</i></a>
-  <a class="back" href="index.html">← В магазин</a>
-</div></header>
-<main class="wrap">
-  <h1>Отзывы о магазине</h1>
-  <div class="doc">
-    <p>Отзывы наших покупателей — на странице отзывов магазина vochki.by. Посмотреть и оставить отзыв можно по ссылке ниже.</p>
-    <p><a href="https://vochki.by/otzyvy" target="_blank" rel="noopener" style="color:#3a4450;font-weight:bold">Открыть отзывы на vochki.by →</a></p>
-  </div>
-</main>
-<footer>© 2026 VOCHKI.BY · ИП Зубко Юрий Андреевич · УНП 591524706</footer>
+<div class="bgveil"></div>
+<header>
+  <div class="brand">VOCHKI<span>.BY</span></div>
+  <a class="back" href="index.html">&larr; В магазин</a>
+</header>
+<div class="doc">
+<h1>Отзывы о магазине</h1>
+<p>Отзывы покупателей о магазине VOCHKI.BY размещены на нашем сайте — там их можно почитать и оставить свой.</p>
+<p><a href="https://vochki.by/otzyvy" target="_blank" rel="noopener" style="color:#2b2d31">Открыть отзывы на vochki.by →</a></p>
+</div>
+<footer>ИП Зубко Юрий Андреевич · УНП 591524706 · Скидель, ул. Ленина, 90 · info@vochki.by · +375 33 366 63 91 · +375 29 366 63 91</footer>
 </body>
 </html>
