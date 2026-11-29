@@ -4,122 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOCHKI.BY — контактные линзы с доставкой по Беларуси</title>
-<meta name="description" content="Контактные линзы Acuvue, Air Optix, Biofinity с доставкой по Гродно и всей Беларуси. Заказ онлайн 24/7.">
+<meta name="description" content="Контактные линзы Acuvue, Air Optix, Biofinity с доставкой по Гродно и всей Беларуси. Заказ онлайн 24/7. Оплата: VISA, MasterCard, ЕРИП.">
 <style>
 :root{
-  --bg:#0b0d10; --acc:#e8ecf1; --acc2:#ffffff; --deep:#23272e;
-  --text:#f2f4f7; --dim:#9aa3ad; --glass:rgba(255,255,255,.04);
-  --line:rgba(232,236,241,.16); --glow:rgba(255,255,255,.08);
+  --bg:#f5f6f8; --panel:#ffffff; --text:#171b20; --dim:#5f6a75;
+  --line:rgba(23,27,32,.12); --shadow:0 18px 50px rgba(23,27,32,.08);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(700px 420px at 80% -5%,rgba(255,255,255,.07),transparent 65%),
-             radial-gradient(600px 400px at 5% 30%,rgba(120,140,160,.09),transparent 60%),
-             radial-gradient(500px 500px at 50% 110%,rgba(255,255,255,.05),transparent 60%)}
 main,header,footer{position:relative;z-index:2}
 /* ===== шапка ===== */
-header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--text)}
 .brand b{font-size:21px;letter-spacing:1px}
 .brand b i{font-style:normal;color:var(--dim)}
 .brand small{font-size:9.5px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase}
 nav{display:flex;gap:22px}
 nav a{color:var(--dim);text-decoration:none;font-size:13.5px}
-nav a:hover{color:var(--acc2)}
+nav a:hover{color:var(--text)}
 .h-phone{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-decoration:none}
 .h-phone b{color:var(--text);font-size:15px;letter-spacing:.5px}
 .h-phone small{color:var(--dim);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase}
 /* ===== hero ===== */
-.hero{padding:96px 0 56px;text-align:center}
-.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
-.avail i{width:8px;height:8px;border-radius:50%;background:#43e97b;box-shadow:0 0 12px #43e97b;animation:blink 2.2s infinite}
-@keyframes blink{50%{opacity:.4}}
+.hero{padding:84px 0 46px;text-align:center}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);background:#fff}
+.avail i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.35}}
 h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,5.2vw,58px);line-height:1.1;letter-spacing:-1.5px;margin:22px auto 18px;max-width:880px}
-h1 em{font-style:normal;background:linear-gradient(100deg,#fff 20%,#aeb9c4 50%,#fff 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 em{font-style:italic;color:#3a4450}
 .hero p.lead{color:var(--dim);font-size:16.5px;line-height:1.7;max-width:560px;margin:0 auto}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
-.btn{display:inline-block;background:linear-gradient(135deg,#f4f6f8,#aeb9c4);color:#0b0d10;font-weight:bold;font-size:15px;padding:16px 32px;border-radius:999px;text-decoration:none;box-shadow:0 14px 40px var(--glow);transition:transform .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+.btn{display:inline-block;background:#171b20;color:#fff;font-weight:bold;font-size:15px;padding:16px 34px;border-radius:999px;text-decoration:none;transition:transform .2s,opacity .2s;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-2px);opacity:.9}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
 .hero-phones{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;justify-content:center}
-.ph{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:var(--glass)}
+.ph{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:#fff;box-shadow:0 6px 20px rgba(23,27,32,.05)}
 .ph b{display:block;font-size:16px;color:var(--text)}
 .ph small{color:var(--dim);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase}
 /* ===== секции ===== */
-section{padding:70px 0 0}
+section{padding:60px 0 0}
 .k{font-size:11px;letter-spacing:3.5px;color:var(--dim);text-transform:uppercase;font-weight:bold}
-h2{font-family:Georgia,serif;font-size:clamp(26px,4.2vw,44px);font-weight:400;letter-spacing:-1px;margin:12px 0 34px}
-h2 em{font-style:italic;color:#c8d1da}
-/* бренды */
-.brands{display:flex;gap:12px;flex-wrap:wrap}
-.brand-chip{border:1px solid var(--line);border-radius:999px;padding:12px 22px;background:var(--glass);backdrop-filter:blur(10px);font-family:Georgia,serif;font-size:15px;color:#c8d1da;letter-spacing:.5px}
+h2{font-family:Georgia,serif;font-size:clamp(26px,4.2vw,42px);font-weight:400;letter-spacing:-1px;margin:12px 0 32px}
+h2 em{font-style:italic;color:#4a5560}
 /* товары */
 .goods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.good{border:1px solid var(--line);border-radius:20px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
-.good:hover{transform:translateY(-5px)}
-.good .shot{background:#fff;padding:18px;display:flex;gap:10px;justify-content:center;align-items:center;min-height:170px}
+.good{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 22px rgba(23,27,32,.05)}
+.good:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.good .shot{background:#fff;border-bottom:1px solid var(--line);padding:16px;display:flex;gap:10px;justify-content:center;align-items:center;min-height:170px}
 .good .shot img{max-height:150px;max-width:44%;object-fit:contain;border-radius:8px}
 .good .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .good .cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .good .nm{font-family:Georgia,serif;font-size:19px;letter-spacing:-.2px;line-height:1.25}
 .good .ds{font-size:12.5px;color:var(--dim);line-height:1.55;margin-top:8px;flex:1}
 .good .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
-.good .pp{font-family:Georgia,serif;font-size:24px;color:#fff}
-.good .pp small{font-size:11px;color:var(--dim);display:block;font-family:Arial;margin-top:2px;letter-spacing:.3px}
+.good .pp{font-family:Georgia,serif;font-size:24px;color:var(--text)}
+.good .pp small{font-size:11px;color:var(--dim);display:block;font-family:Arial;margin-top:2px}
 .good a.order{color:var(--text);text-decoration:none;font-size:12.5px;letter-spacing:1px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;white-space:nowrap;transition:background .2s}
-.good a.order:hover{background:rgba(255,255,255,.1)}
+.good a.order:hover{background:#171b20;color:#fff}
 /* категории */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--glass);font-size:14px;display:flex;gap:12px;align-items:center}
-.cat i{width:6px;height:6px;border-radius:50%;background:#c8d1da;flex:none}
+.cat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;font-size:14px;display:flex;gap:12px;align-items:center}
+.cat i{width:6px;height:6px;border-radius:50%;background:#8a95a1;flex:none}
 /* плюсы */
 .pluses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.plus{border:1px solid var(--line);border-radius:20px;padding:28px 24px;background:var(--glass);backdrop-filter:blur(18px)}
+.plus{border:1px solid var(--line);border-radius:20px;padding:28px 24px;background:#fff;box-shadow:0 6px 22px rgba(23,27,32,.05)}
 .plus b{display:block;font-family:Georgia,serif;font-size:20px;margin-bottom:10px}
 .plus p{font-size:13px;color:var(--dim);line-height:1.6}
 /* доставка */
-.deliv{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--glass);backdrop-filter:blur(18px)}
+.deliv{border:1px solid var(--line);border-radius:20px;padding:30px;background:#fff;box-shadow:0 6px 22px rgba(23,27,32,.05)}
 .deliv p{color:var(--dim);font-size:14px;line-height:1.7}
 .deliv p b{color:var(--text)}
 .deliv .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.deliv .cities span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:#c8d1da}
+.deliv .cities span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:#4a5560}
+/* оплата */
+.pay{border:1px solid var(--line);border-radius:20px;padding:30px;background:#fff;box-shadow:0 6px 22px rgba(23,27,32,.05);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.pay .steps{flex:1;min-width:260px}
+.pay .steps p{color:var(--dim);font-size:13.5px;line-height:1.7;margin-top:8px}
+.pay .steps p b{color:var(--text)}
+.pay .badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pay .badge{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3a4450}
+.pay .badge img{height:26px;width:auto;display:block}
+.pay .badge.vimc{font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:15px;letter-spacing:.5px}
+/* ссылки для покупателей */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.links a{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;text-decoration:none;color:var(--text);font-size:14px;transition:transform .2s,box-shadow .2s}
+.links a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.links a svg{flex:none;width:17px;height:17px;stroke:#8a95a1}
 /* контакты + карта */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
-.card{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--glass);backdrop-filter:blur(18px)}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;box-shadow:0 6px 22px rgba(23,27,32,.05)}
 .card h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin-bottom:16px}
 .card .cl{display:block;color:var(--text);text-decoration:none;font-size:16px;margin-bottom:10px}
-.card .cl b{color:#c8d1da}
+.card .cl b{color:#3a4450}
 .card .cl small{display:block;color:var(--dim);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
 .card p.addr{color:var(--dim);font-size:13.5px;line-height:1.65;margin-top:12px}
 .map{border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:300px}
-.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block;filter:grayscale(.5) brightness(.85)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+/* данные магазина */
+.shopdata{border:1px solid var(--line);border-radius:20px;padding:30px;background:#fff;box-shadow:0 6px 22px rgba(23,27,32,.05)}
+.shopdata dl{display:grid;grid-template-columns:210px 1fr;gap:9px 18px;font-size:13.5px}
+.shopdata dt{color:var(--dim)}
+.shopdata dd{color:var(--text)}
 /* футер */
-footer{border-top:1px solid var(--line);padding:34px 0;margin-top:70px;color:var(--dim);font-size:12px;line-height:1.8}
-footer a{color:#c8d1da}
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:64px;color:var(--dim);font-size:12px;line-height:1.8}
+footer a{color:#3a4450}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){
   nav{display:none}
-  .goods,.cats,.pluses,.contact-grid{grid-template-columns:1fr 1fr}
-  .hero{padding:56px 0 36px}
+  .goods,.cats,.pluses,.contact-grid,.links{grid-template-columns:1fr 1fr}
+  .hero{padding:52px 0 32px}
+  .shopdata dl{grid-template-columns:1fr}
+  .shopdata dd{margin-bottom:6px}
 }
 @media(max-width:560px){
-  .goods,.cats,.pluses,.contact-grid{grid-template-columns:1fr}
-  section{padding:46px 0 0}
+  .goods,.cats,.pluses,.contact-grid,.links{grid-template-columns:1fr}
+  section{padding:42px 0 0}
 }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
 
 <header>
   <div class="wrap hbar">
     <a class="brand" href="index.html"><b>VOCHKI<i>.BY</i></b><small>контактные линзы</small></a>
     <nav>
       <a href="#goods">Товары</a>
+      <a href="#pay">Оплата</a>
       <a href="#delivery">Доставка</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -179,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="body">
           <div class="cat">Cooper Vision · 1 месяц</div>
           <div class="nm">Biofinity</div>
-          <div class="ds">Материал Comfilcon A: глаза дышат, комфорт с утра до вечера. На блистере может значиться как Comfilcon A — это тот же Biofinity. От 6 шт — 17,00 руб.</div>
+          <div class="ds">Материал Comfilcon A: глаза дышат, комфорт с утра до вечера. На блистере может значиться Comfilcon A — это тот же Biofinity. От 6 шт — 17,00 руб.</div>
           <div class="row"><span class="pp">18,00 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
         </div>
       </div>
@@ -197,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="body">
           <div class="cat">Bausch + Lomb · 1 месяц</div>
           <div class="nm">Pure Vision 2HD</div>
-          <div class="ds">Особый комфорт и чёткое HD-зрение, в том числе за рулём ночью. От 4 шт — 15,50 руб. Линзы с плюсовыми диоптриями — под заказ.</div>
+          <div class="ds">Особый комфорт и чёткое HD-зрение, в том числе за рулём ночью. От 4 шт — 15,50 руб. С плюсовыми диоптриями — под заказ.</div>
           <div class="row"><span class="pp">16,00 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
         </div>
       </div>
@@ -239,6 +252,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="wrap" id="pay">
+    <span class="k">Оплата</span>
+    <h2>Плати как удобно — <em>всё официально</em></h2>
+    <div class="pay">
+      <div class="steps">
+        <p><b>Как оплатить:</b> картой VISA или MasterCard онлайн, через систему «Экспресс Платежи», либо наличными при получении в пункте самовывоза.</p>
+        <p>Заказ через корзину сайта — круглосуточно. Вопросы по наличию и срокам: <b>+375 (33) 366-63-91 (Viber)</b>.</p>
+      </div>
+      <div class="badges">
+        <span class="badge vimc">VISA</span>
+        <span class="badge vimc">MasterCard</span>
+        <span class="badge"><img src="img/pay-expresspay.jpg" alt="Экспресс Платежи" loading="lazy"></span>
+        <span class="badge"><img src="img/pay-epos.png" alt="bePOS" loading="lazy"></span>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="delivery">
     <span class="k">Доставка</span>
     <h2>Гродно — <em>в день заказа.</em> РБ — быстро.</h2>
@@ -250,6 +280,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <span>Лида</span><span>Молодечно</span><span>Орша</span><span>Пинск</span><span>Солигорск</span>
         <span>Светлогорск</span><span>Жлобин</span><span>Кобрин</span><span>Слоним</span>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="info">
+    <span class="k">Информация для покупателей</span>
+    <h2>Всё, что нужно знать <em>перед заказом</em></h2>
+    <div class="links">
+      <a href="https://vochki.by/o-magazine" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>О магазине</a>
+      <a href="https://vochki.by/kak-sdelat-zakaz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h11"/></svg>Как сделать заказ</a>
+      <a href="https://vochki.by/dostavka-i-oplata" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="6" width="14" height="11"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>Доставка и Оплата</a>
+      <a href="https://vochki.by/punkty-samovyvoza" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Пункты самовывоза</a>
+      <a href="https://vochki.by/skidki-footer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 12l-8.5 8.5a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8L11.5 3.5H20z"/><circle cx="16" cy="8" r="1.5"/></svg>Скидки</a>
+      <a href="https://vochki.by/otzyvy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Отзывы о магазине</a>
+      <a href="https://vochki.by/obmen-i-vozvrat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Обмен и возврат</a>
+      <a href="https://vochki.by/garantii-kachestva" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Гарантии качества</a>
+      <a href="https://vochki.by/soglashenie-o-polzovanii" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>Соглашение о пользовании</a>
     </div>
   </section>
 
@@ -269,17 +315,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </section>
+
+  <section class="wrap" id="shopdata">
+    <span class="k">Магазин VOCHKI.BY</span>
+    <h2>Все данные <em>прозрачны</em></h2>
+    <div class="shopdata">
+      <dl>
+        <dt>Владелец</dt><dd>ИП Зубко Юрий Андреевич</dd>
+        <dt>УНП</dt><dd>591524706</dd>
+        <dt>Свидетельство о регистрации</dt><dd>выдано 08.04.2019 Гродненским райисполкомом, регистрационный номер — 591524706</dd>
+        <dt>Торговый реестр РБ</dt><dd>зарегистрирован 29.04.2019, регистрационный номер — 448005</dd>
+        <dt>Адрес</dt><dd>231761, Гродненская область, Гродненский район, г. Скидель, ул. Ленина, д. 90, кв. 24</dd>
+        <dt>Телефоны</dt><dd>+375 (33) 366-63-91 (МТС, Viber) · +375 (29) 366-63-91 (VEL)</dd>
+        <dt>Почта</dt><dd>info@vochki.by</dd>
+      </dl>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>
-      Магазин VOCHKI.BY · ИП Зубко Юрий Андреевич · УНП 591524706<br>
-      231761, Гродненская обл., г. Скидель, ул. Ленина, д. 90, кв. 24
+      © 2026 VOCHKI.BY — Все права защищены.<br>
+      ИП Зубко Юрий Андреевич · УНП 591524706
     </span>
     <span>
-      Свидетельство о регистрации от 08.04.2019, Гродненский райисполком<br>
-      В Торговом реестре РБ с 29.04.2019, рег. номер 448005 · <a href="tel:+375333666391">+375 (33) 366-63-91</a>
+      231761, Гродненская обл., г. Скидель, ул. Ленина, д. 90, кв. 24<br>
+      <a href="tel:+375333666391">+375 (33) 366-63-91</a> · <a href="mailto:info@vochki.by">info@vochki.by</a>
     </span>
   </div>
 </footer>
