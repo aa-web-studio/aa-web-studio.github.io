@@ -5,23 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Соглашение о пользовании — VOCHKI.BY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b2d31;--dim:#6b6e74;--line:#e3e1dd;--card:#ffffff;--acc:#8a8378}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1.65;
+body{font-family:'Playfair Display',Georgia,serif;color:var(--ink);line-height:1.65;
 background:linear-gradient(160deg,#f8f6f3 0%,#f0eeeb 35%,#f5f3f0 65%,#edebe8 100%);min-height:100vh}
-.bgveil{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;
+.bgveil{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.85;
 background:
  radial-gradient(55% 38% at 12% 8%,rgba(255,255,255,.95),transparent 70%),
  radial-gradient(45% 32% at 88% 25%,rgba(206,201,193,.30),transparent 72%),
  radial-gradient(50% 42% at 45% 95%,rgba(255,255,255,.75),transparent 70%),
  radial-gradient(30% 22% at 70% 60%,rgba(178,172,163,.18),transparent 75%)}
+.bgveil::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.007' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.50 0 0 0 0 0.48 0 0 0 0 0.45 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23m)'/%3E%3C/svg%3E");background-size:520px 520px}
 header{position:sticky;top:0;z-index:10;background:rgba(251,250,248,.93);backdrop-filter:blur(10px);
 border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-size:20px;letter-spacing:3px;font-weight:bold;color:#33353a}
 .brand span{color:var(--acc)}
 .back{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;
-background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-family:Arial,sans-serif;white-space:nowrap}
+background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-family:Manrope,Arial,sans-serif;white-space:nowrap}
 .back:hover{border-color:#bcb6ad}
 .doc{max-width:860px;margin:32px auto 60px;background:var(--card);border:1px solid var(--line);
 border-radius:18px;padding:44px 40px;box-shadow:0 24px 60px rgba(62,58,50,.09)}
@@ -34,7 +38,7 @@ ul{margin:10px 0 10px 22px}
 li{margin:6px 0}
 img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}
 strong{color:#1e2023}
-footer{border-top:1px solid var(--line);background:rgba(251,250,248,.92);text-align:center;padding:26px 20px;font-size:13px;color:var(--dim);font-family:Arial,sans-serif}
+footer{border-top:1px solid var(--line);background:rgba(251,250,248,.92);text-align:center;padding:26px 20px;font-size:13px;color:var(--dim);font-family:Manrope,Arial,sans-serif}
 @media(max-width:640px){.doc{margin:18px 12px 40px;padding:28px 20px;border-radius:14px}h1{font-size:24px}}
 </style>
 </head>
