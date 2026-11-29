@@ -198,6 +198,18 @@
     }, 300);
   });
 
+  window.addEventListener('vochki:order', function (e) {
+    var text = e.detail && e.detail.text;
+    if (!text) return;
+    lastUserText = text;
+    openChat();
+    addMe(text);
+    setTimeout(function () {
+      replyWith('Заказ принят!\nСпециалист проверит наличие по вашим диоптриям и подтвердит сумму. Чтобы оформить прямо сейчас — отправьте заказ в Viber или на почту:');
+      setTimeout(addActions, 1600);
+    }, 400);
+  });
+
   setTimeout(function () {
     if (!panel.classList.contains('open')) teaser.style.display = 'block';
   }, 2500);

@@ -115,8 +115,39 @@ h2 em{font-style:normal;color:var(--green)}
 .good .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
 .good .pp{font-family:var(--mono);font-size:22px;font-weight:800;color:#4ade80}
 .good .pp small{display:block;font-size:10.5px;color:rgba(255,255,255,.5);font-weight:600;margin-top:1px;letter-spacing:.5px}
-.good a.order{color:#eafff4;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.4px;border:1.5px solid rgba(74,222,128,.5);border-radius:999px;padding:11px 18px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.good a.order:hover{background:#4ade80;border-color:#4ade80;color:#06281a}
+.good .order{color:#eafff4;text-decoration:none;font-family:inherit;background:transparent;cursor:pointer;font-size:13px;font-weight:800;letter-spacing:.4px;border:1.5px solid rgba(74,222,128,.5);border-radius:999px;padding:11px 18px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.good .order:hover{background:#4ade80;border-color:#4ade80;color:#06281a}
+.good .order:disabled{opacity:.65;cursor:default}
+/* корзина */
+.cart-fab{position:fixed;right:96px;bottom:22px;z-index:9990;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(150deg,#0d2f21,#0b3d2a);box-shadow:0 14px 30px rgba(11,61,42,.4);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.cart-fab:hover{transform:scale(1.07)}
+.cart-fab svg{width:26px;height:26px;stroke:#4ade80;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cart-cnt{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;border-radius:11px;background:#4ade80;color:#06281a;font-size:12px;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.cart-cnt.show{display:flex}
+.cart-panel{position:fixed;right:22px;bottom:96px;z-index:9992;width:360px;max-width:calc(100vw - 32px);max-height:min(72vh,560px);background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(11,61,42,.28);display:none;flex-direction:column;overflow:hidden;border:1.5px solid #e2eae5}
+.cart-panel.open{display:flex}
+.cart-head{background:linear-gradient(150deg,#0e8a55,#0b3d2a);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14.5px}
+.cart-head small{margin-left:auto;font-family:var(--mono);font-size:11px;opacity:.85;font-weight:600}
+.cart-x{margin-left:6px;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;opacity:.8}
+.cart-x:hover{opacity:1}
+.cart-list{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:#f5faf7}
+.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.cart-item .cn{font-weight:800;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.cart-item .cp{font-family:var(--mono);color:var(--green-dark);font-weight:700;font-size:12px}
+.cart-item .cq{display:flex;align-items:center;gap:8px;margin-top:4px}
+.cart-item .cq button{width:24px;height:24px;border-radius:8px;border:1.5px solid #bcd9c9;background:#fff;color:var(--green-dark);font-weight:800;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.cart-item .cq button:hover{background:#0e8a55;border-color:#0e8a55;color:#fff}
+.cart-item .cq .sum{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-left:auto}
+.cart-item .cx{background:none;border:none;color:#b6c6be;cursor:pointer;font-size:16px;padding:0;line-height:1}
+.cart-item .cx:hover{color:#ef4444}
+.cart-empty{color:var(--dim);font-size:13px;text-align:center;padding:22px 10px}
+.cart-foot{padding:14px 16px;border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim);font-weight:700}
+.cart-total b{font-family:var(--mono);font-size:17px;color:var(--ink)}
+.cart-check{border:none;border-radius:12px;background:linear-gradient(150deg,#12a368,#0b6a42);color:#fff;font-size:14px;font-weight:800;padding:13px;cursor:pointer;letter-spacing:.3px;font-family:inherit}
+.cart-check:hover{filter:brightness(1.07)}
+.cart-note{font-size:11px;color:var(--dim);text-align:center}
+@media(max-width:480px){.cart-panel{right:12px;bottom:86px}.cart-fab{right:78px;bottom:14px;width:56px;height:56px}}
 .also{margin-top:24px;border-top:1px dashed rgba(255,255,255,.18);padding-top:20px}
 .also .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700}
 .also .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -290,7 +321,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Johnson &amp; Johnson · 2 недели</div>
           <div class="nm">Acuvue Oasys</div>
           <div class="ds">Технология HydraClear Plus, высокая кислородопроницаемость и влага в течение дня. Радиус 8,8 — под заказ в течение 7 дней.</div>
-          <div class="row"><span class="pp">14,00 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">14,00 руб<small>за линзу</small></span><button class="order" data-id="acuvue-oasys" data-name="Acuvue Oasys" data-price="14.00">В корзину</button></div>
         </div>
       </div>
       <div class="good" data-b="alcon">
@@ -300,7 +331,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Alcon · 1 месяц</div>
           <div class="nm">Air Optix plus HydraGlyde</div>
           <div class="ds">Силикон-гидрогель с увлажняющей матрицей HydraGlyde — свежесть весь день. От 4 шт — 18,00 руб, от 6 шт — 17,50 руб.</div>
-          <div class="row"><span class="pp">18,50 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">18,50 руб<small>за линзу</small></span><button class="order" data-id="airoptix-hg" data-name="Air Optix plus HydraGlyde" data-price="18.50">В корзину</button></div>
         </div>
       </div>
       <div class="good" data-b="cv">
@@ -310,7 +341,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Cooper Vision · 1 месяц</div>
           <div class="nm">Avaira Vitality</div>
           <div class="ds">Линзы 3-го поколения: высокий кислород, мягкий материал. Офтальмологи советуют при чувствительных глазах. От 4 шт — 13,00, от 6 шт — 12,50 руб.</div>
-          <div class="row"><span class="pp">13,50 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">13,50 руб<small>за линзу</small></span><button class="order" data-id="avaira-vitality" data-name="Avaira Vitality" data-price="13.50">В корзину</button></div>
         </div>
       </div>
       <div class="good" data-b="cv">
@@ -320,7 +351,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Cooper Vision · 1 месяц</div>
           <div class="nm">Biofinity</div>
           <div class="ds">Материал Comfilcon A: глаза дышат, комфорт с утра до вечера. На блистере может значиться Comfilcon A — это тот же Biofinity. От 6 шт — 17,00 руб.</div>
-          <div class="row"><span class="pp">18,00 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">18,00 руб<small>за линзу</small></span><button class="order" data-id="biofinity" data-name="Biofinity" data-price="18.00">В корзину</button></div>
         </div>
       </div>
       <div class="good" data-b="bl">
@@ -330,7 +361,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Bausch + Lomb · 1 месяц</div>
           <div class="nm">Optima FW</div>
           <div class="ds">Тонкие, устойчивы к белковым отложениям — простые и удобные в использовании. От 4 шт — 16,50 руб.</div>
-          <div class="row"><span class="pp">17,50 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">17,50 руб<small>за линзу</small></span><button class="order" data-id="optima-fw" data-name="Optima FW" data-price="17.50">В корзину</button></div>
         </div>
       </div>
       <div class="good" data-b="bl">
@@ -340,7 +371,7 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
           <div class="cat">Bausch + Lomb · 1 месяц</div>
           <div class="nm">Pure Vision 2HD</div>
           <div class="ds">Особый комфорт и чёткое HD-зрение, в том числе за рулём ночью. От 4 шт — 15,50 руб. С плюсовыми диоптриями — под заказ.</div>
-          <div class="row"><span class="pp">16,00 руб<small>за линзу</small></span><a class="order" href="tel:+375333666391">Заказать</a></div>
+          <div class="row"><span class="pp">16,00 руб<small>за линзу</small></span><button class="order" data-id="purevision-2hd" data-name="Pure Vision 2HD" data-price="16.00">В корзину</button></div>
         </div>
       </div>
       </div>
@@ -476,6 +507,20 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
   </div>
 </footer>
 
+<button class="cart-fab" id="cartFab" aria-label="Открыть корзину">
+  <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 8.5H8L6 3H3"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+  <span class="cart-cnt" id="cartCnt">0</span>
+</button>
+<div class="cart-panel" id="cartPanel" aria-label="Корзина">
+  <div class="cart-head">Корзина <small id="cartMeta">0 поз.</small><button class="cart-x" id="cartX" aria-label="Закрыть корзину">×</button></div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total"><span>Итого</span><b id="cartSum">0,00 руб</b></div>
+    <button class="cart-check" id="cartGo">Оформить заказ</button>
+    <div class="cart-note">Диоптрии и радиус кривизны уточним в чате</div>
+  </div>
+</div>
+
 <script>
 (function(){
   var chips=document.querySelectorAll('#chips .chip');
@@ -495,6 +540,67 @@ footer .fbrand{color:#fff;font-weight:800;font-size:15px;letter-spacing:1px}
       if(num)num.textContent=pad(vis);
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var KEY='vochki-cart';
+  var cart={};
+  try{cart=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){cart={}}
+  var fab=document.getElementById('cartFab'),cnt=document.getElementById('cartCnt'),
+      panel=document.getElementById('cartPanel'),list=document.getElementById('cartList'),
+      foot=document.getElementById('cartFoot'),sum=document.getElementById('cartSum'),
+      meta=document.getElementById('cartMeta');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+  function fmt(v){return v.toFixed(2).replace('.',',')+' руб'}
+  function items(){return Object.keys(cart).map(function(id){return cart[id]})}
+  function render(){
+    var arr=items(),n=0,total=0;
+    list.innerHTML='';
+    arr.forEach(function(it){
+      n+=it.q;total+=it.q*it.p;
+      var el=document.createElement('div');el.className='cart-item';
+      el.innerHTML='<span class="cn"></span><button class="cx" aria-label="Убрать">×</button>'+
+        '<span class="cp"></span>'+
+        '<span class="cq"><button class="minus" aria-label="Меньше">−</button><b class="q"></b><button class="plus" aria-label="Больше">+</button><span class="sum"></span></span>';
+      el.querySelector('.cn').textContent=it.n;
+      el.querySelector('.cp').textContent=fmt(it.p)+' / шт';
+      el.querySelector('.q').textContent=it.q;
+      el.querySelector('.sum').textContent=fmt(it.q*it.p);
+      el.querySelector('.minus').addEventListener('click',function(){it.q--;if(it.q<1)delete cart[it.id];save();render()});
+      el.querySelector('.plus').addEventListener('click',function(){it.q++;save();render()});
+      el.querySelector('.cx').addEventListener('click',function(){delete cart[it.id];save();render()});
+      list.appendChild(el);
+    });
+    if(!arr.length){list.innerHTML='<div class="cart-empty">Корзина пуста — выберите линзы в каталоге</div>';foot.style.display='none'}
+    else foot.style.display='';
+    sum.textContent=fmt(total);
+    meta.textContent=n+' поз. · '+arr.length+' наим.';
+    cnt.textContent=n;
+    cnt.classList.toggle('show',n>0);
+  }
+  fab.addEventListener('click',function(){panel.classList.toggle('open')});
+  document.getElementById('cartX').addEventListener('click',function(){panel.classList.remove('open')});
+  document.querySelectorAll('.good .order').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-id');
+      if(cart[id])cart[id].q++;
+      else cart[id]={id:id,n:b.getAttribute('data-name'),p:parseFloat(b.getAttribute('data-price')),q:1};
+      save();render();
+      var old=b.textContent;
+      b.textContent='✓ Добавлено';b.disabled=true;
+      setTimeout(function(){b.textContent=old;b.disabled=false},1100);
+    });
+  });
+  document.getElementById('cartGo').addEventListener('click',function(){
+    var lines=['Здравствуйте! Заказ с сайта vochki.by:'],total=0;
+    items().forEach(function(it){lines.push('• '+it.n+' — '+it.q+' шт × '+fmt(it.p)+' = '+fmt(it.q*it.p));total+=it.q*it.p});
+    lines.push('Итого: '+fmt(total));
+    lines.push('Диоптрии/BC напишу следом.');
+    panel.classList.remove('open');
+    window.dispatchEvent(new CustomEvent('vochki:order',{detail:{text:lines.join('\n')}}));
+  });
+  render();
 })();
 </script>
 <script src="chat.js" defer></script>
