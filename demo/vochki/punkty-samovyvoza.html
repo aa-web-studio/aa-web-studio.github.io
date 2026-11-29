@@ -22,7 +22,8 @@ background:
 .bgveil::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.007' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.50 0 0 0 0 0.48 0 0 0 0 0.45 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23m)'/%3E%3C/svg%3E");background-size:520px 520px}
 header{position:sticky;top:0;z-index:10;background:rgba(251,250,248,.93);backdrop-filter:blur(10px);
 border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:20px;letter-spacing:3px;font-weight:bold;color:#33353a}
+.brand{display:flex;align-items:center}
+.brand-logo{height:46px;width:auto;display:block;border-radius:6px;mix-blend-mode:multiply}
 .brand span{color:var(--acc)}
 .back{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;
 background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-family:Manrope,Arial,sans-serif;white-space:nowrap}
@@ -45,7 +46,7 @@ footer{border-top:1px solid var(--line);background:rgba(251,250,248,.92);text-al
 <body>
 <div class="bgveil"></div>
 <header>
-  <div class="brand">VOCHKI<span>.BY</span></div>
+  <a class="brand" href="index.html"><img class="brand-logo" src="img/logo-vochki.jpg" alt="VOCHKI.BY — контактные линзы"></a>
   <a class="back" href="index.html">&larr; В магазин</a>
 </header>
 <div class="doc">

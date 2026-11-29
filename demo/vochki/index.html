@@ -28,7 +28,8 @@ main,header,footer{position:relative;z-index:2}
 /* ===== шапка ===== */
 header{position:sticky;top:0;z-index:10;background:rgba(251,250,248,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--text)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand-logo{height:46px;width:auto;display:block;border-radius:6px;mix-blend-mode:multiply}
 .brand b{font-size:21px;letter-spacing:1px}
 .brand b i{font-style:normal;color:var(--dim)}
 .brand small{font-size:9.5px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase}
@@ -139,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header>
   <div class="wrap hbar">
-    <a class="brand" href="index.html"><b>VOCHKI<i>.BY</i></b><small>контактные линзы</small></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="img/logo-vochki.jpg" alt="VOCHKI.BY — контактные линзы"></a>
     <nav>
       <a href="#goods">Товары</a>
       <a href="#pay">Оплата</a>
