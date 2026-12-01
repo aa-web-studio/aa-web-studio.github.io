@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MV MOTORS — спорткары: смотри в 3D</title>
+<title>MV MOTORS — автосалон: смотри машины в 3D</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,57 +14,57 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
-main{scroll-snap-type:y proximity}
 section{min-height:100vh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column}
-/* ===== header ===== */
+main{scroll-snap-type:y proximity}
+/* header */
 header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-padding:14px 22px;background:linear-gradient(rgba(11,12,14,.85),rgba(11,12,14,0));}
+padding:14px 22px;background:linear-gradient(rgba(11,12,14,.85),rgba(11,12,14,0))}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
 .brand .bx{width:38px;height:38px;border-radius:9px;background:var(--acc);display:flex;align-items:center;justify-content:center;
-font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.5px;color:#fff}
+font-family:var(--serif);font-weight:700;font-size:17px;color:#fff}
 .brand b{font-size:17px;letter-spacing:3.5px}
 .brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--dim);text-transform:uppercase}
 header nav{display:flex;gap:20px}
 header nav a{color:var(--dim);text-decoration:none;font-size:13px;transition:color .2s}
 header nav a:hover{color:#fff}
-header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.5px}
+header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 @media(max-width:760px){header nav{display:none}}
-/* ===== hero ===== */
+/* hero */
 #hero{justify-content:flex-end;overflow:hidden}
 #hero-stage{position:absolute;inset:0}
 #hero-stage canvas{width:100%;height:100%;display:block}
 .hero-inner{position:relative;z-index:5;padding:0 22px 9vh;text-align:center;pointer-events:none}
 .hero-inner .k{font-size:10.5px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;font-weight:800}
-.hero-inner h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6.5vw,74px);line-height:1.05;margin:14px auto 14px;max-width:900px}
+.hero-inner h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6.5vw,74px);line-height:1.05;margin:14px auto}
 .hero-inner h1 em{font-style:italic;color:var(--acc2)}
 .hero-inner p{color:var(--dim);font-size:15px;max-width:520px;margin:0 auto;line-height:1.7}
 .hero-cta{display:flex;gap:12px;justify-content:center;margin-top:26px;pointer-events:auto;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:15px 30px;border-radius:999px;text-decoration:none;letter-spacing:.3px;transition:transform .2s,background .2s}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:15px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:var(--acc2)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--acc2);background:transparent}
 .scrollhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translate(-50%,7px)}}
-/* ===== collection ===== */
+/* collection */
 #collection{padding:90px 22px 60px;justify-content:center;max-width:1200px;margin:0 auto;width:100%}
 .k{font-size:10.5px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;font-weight:800}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4.5vw,44px);margin:10px 0 30px}
 h2 em{font-style:italic;color:var(--acc2)}
 .cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.car{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
-transition:transform .25s,border-color .25s;display:flex;flex-direction:column;text-align:left}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;
+transition:transform .25s,border-color .25s;display:flex;flex-direction:column;text-align:left;font-family:var(--sans);color:var(--text)}
 .car:hover{transform:translateY(-5px);border-color:rgba(224,82,77,.45)}
 .car .cov{background:linear-gradient(180deg,#191b1f,#101115);min-height:150px;display:flex;align-items:center;justify-content:center;padding:8px}
 .car .cov img{width:100%;height:auto;display:block;border-radius:10px}
+.car .cov .ph3d{color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .car .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
 .car .nm{font-family:var(--serif);font-size:19px}
 .car .trim{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
 .car .spec{font-size:12px;color:var(--dim);line-height:1.6}
-.car .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
-.car .pr{font-family:var(--serif);font-size:20px}
-.car .go{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);font-weight:800}
-.loading{color:var(--dim);font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:40px 0}
-/* ===== car page ===== */
+.car .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
+.car .pr{font-family:var(--serif);font-size:18px}
+.car .go{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);font-weight:800;white-space:nowrap}
+/* car page */
 #carpage{display:none;padding:84px 22px 40px;max-width:1200px;margin:0 auto;width:100%;justify-content:center}
 #carpage.on{display:flex}
 .cp-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;width:100%;align-items:stretch}
@@ -73,13 +73,11 @@ transition:transform .25s,border-color .25s;display:flex;flex-direction:column;t
 #viewer-box{position:absolute;inset:0}
 #viewer-box canvas{width:100%;height:100%;display:block;touch-action:none}
 .drag{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:5;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:3px;text-transform:uppercase;pointer-events:none}
+.cp-load{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase;background:rgba(11,12,14,.7);padding:7px 14px;border-radius:999px;display:none}
 .cp-info{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
-.cp-info .nm{font-family:var(--serif);font-size:30px;font-weight:500}
+.cp-info .nm{font-family:var(--serif);font-size:28px;font-weight:500}
 .cp-info .trim{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
-.cp-info .pr{font-family:var(--serif);font-size:28px;color:#fff}
-.dots{display:flex;gap:10px;margin:4px 0}
-.dots i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
-.dots i.on{border-color:#fff;transform:scale(1.12)}
+.cp-info .pr{font-family:var(--serif);font-size:26px;color:#fff}
 dl.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:6px 0}
 dl.specs div{border-bottom:1px solid var(--line);padding-bottom:8px}
 dl.specs dt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
@@ -88,7 +86,7 @@ dl.specs dd{font-size:15px;font-weight:700;margin-top:3px}
 .cp-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .back{background:none;border:1px solid var(--line);color:var(--text);font-family:var(--sans);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s}
 .back:hover{border-color:var(--acc2)}
-/* ===== cta + footer ===== */
+/* cta + footer */
 #cta{justify-content:center;align-items:center;text-align:center;padding:60px 22px}
 #cta h2{max-width:760px}
 #cta p{color:var(--dim);max-width:480px;line-height:1.7;font-size:14.5px}
@@ -98,9 +96,9 @@ footer b{color:var(--text)}
 </head>
 <body>
 <header>
-  <a class="brand" href="#">
+  <a class="brand" href="#hero">
     <span class="bx">MV</span>
-    <span><b>MV MOTORS</b><small>спорткары · 3D-витрина</small></span>
+    <span><b>MV MOTORS</b><small>автосалон · 3D-витрина</small></span>
   </a>
   <nav>
     <a href="#collection">Коллекция</a>
@@ -114,8 +112,8 @@ footer b{color:var(--text)}
   <div id="hero-stage"></div>
   <div class="hero-inner">
     <div class="k">Демо-витрина MV Studio</div>
-    <h1>Машина, которую <em>можно покрутить</em></h1>
-    <p>Не фото — живая 3D-модель прямо на сайте. Листай вниз, выбирай комплектацию и вращай машину пальцем.</p>
+    <h1>Машины, которые <em>можно покрутить</em></h1>
+    <p>Не фото — живые 3D-модели прямо на сайте. Листай вниз, выбирай машину и вращай её пальцем.</p>
     <div class="hero-cta">
       <a class="btn" href="#collection">Смотреть коллекцию</a>
       <a class="btn ghost" href="#cta">Заказать звонок</a>
@@ -126,14 +124,15 @@ footer b{color:var(--text)}
 
 <section id="collection">
   <div class="k">Коллекция</div>
-  <h2>Четыре комплектации — <em>один характер</em></h2>
-  <div class="cars" id="cars"><div class="loading">Загружаю 3D-модель…</div></div>
+  <h2>Четыре машины — <em>четыре характера</em></h2>
+  <div class="cars" id="cars"></div>
 </section>
 
 <section id="carpage">
   <div class="cp-grid">
     <div class="cp-stage">
       <div id="viewer-box"></div>
+      <div class="cp-load" id="cp-load"></div>
       <div class="drag">тяните — машина повернётся</div>
     </div>
     <div class="cp-info">
@@ -142,12 +141,11 @@ footer b{color:var(--text)}
         <div class="nm" id="cp-name"></div>
       </div>
       <div class="pr" id="cp-price"></div>
-      <div class="dots" id="cp-dots"></div>
       <dl class="specs">
-        <div><dt>Двигатель</dt><dd>4.5 V8</dd></div>
-        <div><dt>Мощность</dt><dd>570 л.с.</dd></div>
-        <div><dt>0–100 км/ч</dt><dd>3.4 с</dd></div>
-        <div><dt>Максималка</dt><dd>325 км/ч</dd></div>
+        <div><dt>Двигатель</dt><dd id="sp-eng"></dd></div>
+        <div><dt>Мощность</dt><dd id="sp-pow"></dd></div>
+        <div><dt>0–100 км/ч</dt><dd id="sp-acc"></dd></div>
+        <div><dt>Максималка</dt><dd id="sp-max"></dd></div>
       </dl>
       <p id="cp-desc"></p>
       <div class="cp-cta">
@@ -162,7 +160,7 @@ footer b{color:var(--text)}
 <section id="cta">
   <div class="k">Под заказ</div>
   <h2>Хотите такую же <em>витрину для своего бизнеса?</em></h2>
-  <p>Это демо сделала студия MV Studio: 3D, презентационная прокрутка, страница товара — всё как у дорогих автосалонов.</p>
+  <p>Это демо сделала студия MV Studio: 3D-машины, презентационная прокрутка, страница товара — как у дорогих автосалонов.</p>
   <div class="hero-cta">
     <a class="btn" href="tel:+375333666391">+375 (33) 366-63-91</a>
     <a class="btn ghost" href="https://t.me/Andrey_AlexandrovichAA" target="_blank" rel="noopener">Написать в Telegram</a>
@@ -172,7 +170,7 @@ footer b{color:var(--text)}
 
 <footer>
   <b>MV MOTORS</b> — демо-витрина, собрана студией <b>MV Studio</b><br>
-  3D-модель: three.js (свободная модель Ferrari 458). Цены и комплектации — демонстрационные.
+  3D-модели из открытых источников (Ford GT40, Dodge Challenger R/T, BMW M8, Toyota Supra MK4). Цены — демонстрационные.
 </footer>
 
 <script type="importmap">
@@ -185,71 +183,68 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const TRIMS=[
- {id:'rosso', name:'VETTORE GT', trim:'Rosso Corsa', color:0xa11418, price:'от 189 000 $',
-  desc:'Классический итальянский красный. Самая узнаваемая комплектация — для тех, кто хочет, чтобы машину видели издалека.'},
- {id:'nero', name:'VETTORE GT', trim:'Nero Notte', color:0x0e0e11, price:'от 191 000 $',
-  desc:'Глубокий чёрный с лаковым слоем. Днём — зеркало, ночью — тень. Самая «дорогая» на вид комплектация.'},
- {id:'argento', name:'VETTORE GT', trim:'Argento Luna', color:0xc2c6cb, price:'от 187 000 $',
-  desc:'Холодное серебро. Подчёркивает каждую линию кузова и меньше всех греется на солнце.'},
- {id:'verde', name:'VETTORE GT', trim:'Verde Scuro', color:0x1d4d3a, price:'от 192 000 $',
-  desc:'Тёмный английский зелёный. Редкий цвет — для тех, кто не любит встречать такой же автомобиль у соседа.'}
+const CARS=[
+ {id:'gt40', file:'models/gt40.glb', name:'FORD GT40', trim:'1969 · Le Mans Classic',
+  price:'от 4 500 000 ₽', eng:'7.0 V8', pow:'435 л.с.', acc:'4.9 с', max:'285 км/ч',
+  desc:'Легенда «Ле-Мана»: машина, которая четыре раза подряд обошла Ferrari на её же поле. Узкий, низкий, громкий — в 3D видно каждую заклёпку.'},
+ {id:'challenger', file:'models/challenger.glb', name:'DODGE CHALLENGER R/T', trim:'американский масл-кар',
+  price:'от 3 800 000 ₽', eng:'5.7 V8 HEMI', pow:'375 л.с.', acc:'5.8 с', max:'250 км/ч',
+  desc:'Здоровенный американец с рычанием V8. Широкий, дерзкий, с капотом длиной в причал — крутани и посмотри на него сзади.'},
+ {id:'m8', file:'models/m8.glb', name:'BMW M8 COMPETITION', trim:'купе · полный привод',
+  price:'от 6 200 000 ₽', eng:'4.4 V8', pow:'625 л.с.', acc:'3.2 с', max:'305 км/ч',
+  desc:'Гранд-турер на каждый день: кожа, карбон и 625 лошадей. Самая технологичная машина в коллекции — рассмотри решётку и оптику вблизи.'},
+ {id:'supra', file:'models/supra.glb', name:'TOYOTA SUPRA MK4', trim:'JDM-легенда · 2JZ-GTE',
+  price:'от 3 200 000 ₽', eng:'3.0 R6 битурбо', pow:'326 л.с.', acc:'4.6 с', max:'285 км/ч',
+  desc:'Мотор, который держит 1000 л.с. на стоковом блоке. Культ 90-х, Форсаж и тюнинг-сцена — легенда, которую узнают с одного силуэта.'}
 ];
 
 const scene=new THREE.Scene();
-scene.background=null;
-const camera=new THREE.PerspectiveCamera(38,2,0.1,100);
-camera.position.set(4.6,1.5,5.2);
+const camera=new THREE.PerspectiveCamera(38,2,0.1,200);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=1.1;
 
-const key=new THREE.DirectionalLight(0xffffff,2.2);
-key.position.set(5,8,4);
+const key=new THREE.DirectionalLight(0xffffff,2.0);
+key.position.set(5,9,4);
 key.castShadow=true;
-key.shadow.mapSize.set(1024,1024);
-key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;
+key.shadow.mapSize.set(2048,2048);
+key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;
+key.shadow.bias=-0.0004;
 scene.add(key);
-scene.add(new THREE.AmbientLight(0xffffff,.25));
+const fill=new THREE.DirectionalLight(0xdfe6ef,.5);
+fill.position.set(-6,4,-5);scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff,.28));
 
-// platform + soft shadow
+// polished platform + soft shadow
 const shTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
  const gr=g.createRadialGradient(128,128,10,128,128,128);
- gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');
+ gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');
  g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
-const shadow=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
-shadow.rotation.x=-Math.PI/2;shadow.position.y=0.005;shadow.renderOrder=-1;scene.add(shadow);
-const ring=new THREE.Mesh(new THREE.RingGeometry(2.6,2.68,64),new THREE.MeshBasicMaterial({color:0x2a2c31,side:THREE.DoubleSide,transparent:true,opacity:.8}));
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.position.y=0.004;shadow.renderOrder=-1;scene.add(shadow);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.9,2.98,72),new THREE.MeshBasicMaterial({color:0x33363c,side:THREE.DoubleSide,transparent:true,opacity:.9}));
 ring.rotation.x=-Math.PI/2;ring.position.y=0.002;scene.add(ring);
+const floorDisc=new THREE.Mesh(new THREE.CircleGeometry(2.9,64),new THREE.MeshStandardMaterial({color:0x101216,metalness:.85,roughness:.35}));
+floorDisc.rotation.x=-Math.PI/2;floorDisc.position.y=0;floorDisc.receiveShadow=true;scene.add(floorDisc);
 
-const bodyMat=new THREE.MeshPhysicalMaterial({color:0xa11418,metalness:1,roughness:.45,clearcoat:1,clearcoatRoughness:.06});
-const detMat=new THREE.MeshPhysicalMaterial({color:0x1a1a1e,metalness:1,roughness:.4});
-const glassMat=new THREE.MeshPhysicalMaterial({color:0x111111,metalness:0,roughness:0,transmission:.35,transparent:true});
-
-let car=null;
 const loader=new GLTFLoader();
 const draco=new DRACOLoader();
 draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 loader.setDRACOLoader(draco);
-loader.load('ferrari.glb',gltf=>{
-  car=gltf.scene.children[0]||gltf.scene;
-  const set=(n,m)=>{const o=car.getObjectByName(n);if(o)o.material=m;};
-  set('body',bodyMat);set('rim_fl',detMat);set('rim_fr',detMat);set('rim_rl',detMat);set('rim_rr',detMat);
-  set('trim',detMat);set('glass',glassMat);
-  car.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
-  car.position.y=0.03;
-  scene.add(car);
-  makeCovers();
-  document.getElementById('cars').innerHTML='';
-  TRIMS.forEach((t,i)=>grid.appendChild(card(t,i)));
-},e=>{if(e.total)document.querySelector('#cars .loading').textContent='Загружаю 3D-модель… '+Math.round(e.loaded/e.total*100)+'%';});
 
-// stage management: one canvas travels between hero and viewer
+const cache={};        // id -> normalized car group (added to cache scene clones on demand)
+let current=null;      // car object in scene
+let mode='hero';
+let heroSpin=true;
+
+// stage travels between hero and viewer
 const stage=document.createElement('div');
 stage.style.cssText='position:absolute;inset:0';
 stage.appendChild(renderer.domElement);
@@ -257,95 +252,146 @@ document.getElementById('hero-stage').appendChild(stage);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=.06;
-controls.minDistance=3.2;controls.maxDistance=9;
-controls.maxPolarAngle=Math.PI/2.05;
-controls.target.set(0,.55,0);
-controls.autoRotate=true;controls.autoRotateSpeed=1.1;
 controls.enablePan=false;
+controls.maxPolarAngle=Math.PI/2.02;
+controls.autoRotate=true;controls.autoRotateSpeed=.9;
+controls.target.set(0,.6,0);
+camera.position.set(5.2,1.7,5.6);
 
-let mode='hero',current=0;
-function fit(w,h){camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
 function resize(){
   const box=mode==='hero'?document.getElementById('hero-stage'):document.getElementById('viewer-box');
   const r=box.getBoundingClientRect();
-  fit(Math.max(1,r.width),Math.max(1,r.height));
+  camera.aspect=Math.max(1,r.width)/Math.max(1,r.height);
+  camera.updateProjectionMatrix();
+  renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
 }
 addEventListener('resize',resize);
 
+function normalize(car){
+  const box=new THREE.Box3().setFromObject(car);
+  const size=box.getSize(new THREE.Vector3());
+  const maxDim=Math.max(size.x,size.y,size.z)||1;
+  const s=4.6/maxDim;
+  car.scale.multiplyScalar(s);
+  const b=new THREE.Box3().setFromObject(car);
+  const c=b.getCenter(new THREE.Vector3());
+  car.position.x-=c.x;car.position.z-=c.z;car.position.y-=b.min.y;
+}
+function frameCamera(){
+  const b=new THREE.Box3().setFromObject(current);
+  const size=b.getSize(new THREE.Vector3());
+  const maxDim=Math.max(size.x,size.y,size.z);
+  const d=maxDim*1.35;
+  controls.target.set(0,size.y*.5,0);
+  controls.minDistance=maxDim*.9;controls.maxDistance=maxDim*3;
+  camera.position.set(d*.8,size.y*.55+maxDim*.18,d*.8);
+}
+function loadCar(c,cb){
+  if(cache[c.id]){cb(cache[c.id]);return;}
+  loader.load(c.file,gltf=>{
+    const car=gltf.scene;
+    car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;}});
+    normalize(car);
+    cache[c.id]=car;
+    cb(car);
+  },e=>{if(e.total&&cb.progress)cb.progress(e.loaded/e.total);});
+}
+function showCar(c){
+  if(current)scene.remove(current);
+  current=cache[c.id]||null;
+  if(current)scene.add(current);
+  frameCamera();
+}
 function tick(){
   requestAnimationFrame(tick);
-  if(mode==='hero')car&&(car.rotation.y+=.0009);
+  if(mode==='hero'&&heroSpin&&current)current.rotation.y+=.0022;
   controls.update();
   renderer.render(scene,camera);
 }
 resize();tick();
 
-// snapshots for covers — rendered from THIS model, so cover === 3D
-async function makeCovers(){
-  const snapR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
-  snapR.setSize(480,300);snapR.toneMapping=THREE.ACESFilmicToneMapping;
-  const sc=new THREE.Scene();
-  sc.add(new THREE.HemisphereLight(0xffffff,0x222428,1.1));
-  const k2=new THREE.DirectionalLight(0xffffff,2.6);k2.position.set(4,6,3);sc.add(k2);
-  const k3=new THREE.DirectionalLight(0xffffff,1.2);k3.position.set(-4,3,-3);sc.add(k3);
-  const cam=new THREE.PerspectiveCamera(36,480/300,.1,100);cam.position.set(4.8,1.4,5.4);cam.lookAt(0,.5,0);
-  TRIMS.forEach(t=>{
-    scene.remove(car);sc.add(car);
-    bodyMat.color.setHex(t.color);
-    snapR.render(sc,cam);
-    t.cover=snapR.domElement.toDataURL('image/jpeg',.9);
-  });
-  scene.add(car);
-  snapR.dispose();
-  setTrim(0);
-}
-function card(t,i){
-  const d=document.createElement('button');d.className='car';
-  d.innerHTML=`<span class="cov"><img alt="${t.trim}" src="${t.cover}"></span>
-   <span class="body"><span class="trim">${t.trim}</span><span class="nm">${t.name}</span>
-   <span class="spec">4.5 V8 · 570 л.с. · 3.4 с до сотни</span>
-   <span class="ft"><span class="pr">${t.price}</span><span class="go">Смотреть в 3D →</span></span></span>`;
-  d.onclick=()=>openCar(i);
-  return d;
-}
+// ===== collection grid with snapshot covers =====
 const grid=document.getElementById('cars');
-function openCar(i){
-  current=i;setTrim(i);
-  mode='car';
+const cards={};
+CARS.forEach(c=>{
+  const d=document.createElement('button');d.className='car';
+  d.innerHTML=`<span class="cov"><span class="ph3d">3D · загружаю…</span></span>
+   <span class="body"><span class="trim">${c.trim}</span><span class="nm">${c.name}</span>
+   <span class="spec">${c.eng} · ${c.pow} · ${c.acc} до сотни</span>
+   <span class="ft"><span class="pr">${c.price}</span><span class="go">Смотреть в 3D →</span></span></span>`;
+  d.onclick=()=>openCar(c);
+  grid.appendChild(d);
+  cards[c.id]=d;
+});
+
+const snapR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+snapR.setSize(520,340);
+snapR.toneMapping=THREE.ACESFilmicToneMapping;
+snapR.toneMappingExposure=1.15;
+const snapScene=new THREE.Scene();
+snapScene.add(new THREE.HemisphereLight(0xffffff,0x232529,1.15));
+const sk=new THREE.DirectionalLight(0xffffff,2.2);sk.position.set(4,6,3);snapScene.add(sk);
+const sk2=new THREE.DirectionalLight(0xffffff,1.0);sk2.position.set(-4,3,-4);snapScene.add(sk2);
+const snapCam=new THREE.PerspectiveCamera(36,520/340,.1,200);
+
+function snapshot(c,car){
+  const wasCurrent=(current===car);
+  scene.remove(car);snapScene.add(car);
+  snapCam.position.set(5.4,1.9,6.0);snapCam.lookAt(0,.7,0);
+  snapR.render(snapScene,snapCam);
+  const url=snapR.domElement.toDataURL('image/jpeg',.88);
+  snapScene.remove(car);
+  if(wasCurrent)scene.add(car);
+  cards[c.id].querySelector('.cov').innerHTML=`<img alt="${c.name}" src="${url}">`;
+}
+function preload(c){
+  loadCar(c,car=>{ if(c.covered)return; c.covered=true; snapshot(c,car); if(current===null){showCar(c);} });
+}
+
+// load first car for hero right away, others in background queue
+showCarPlaceHolder();
+function showCarPlaceHolder(){
+  loadCar(CARS[0],car=>{ showCar(CARS[0]); snapshot(CARS[0],car); CARS[0].covered=true; });
+}
+let qi=1;
+const q=setInterval(()=>{
+  if(qi>=CARS.length){clearInterval(q);return;}
+  const c=CARS[qi++];
+  loadCar(c,car=>{ if(!c.covered){c.covered=true;snapshot(c,car);} });
+},3500);
+
+// ===== car page =====
+function openCar(c){
+  mode='car';heroSpin=false;
   document.getElementById('viewer-box').appendChild(stage);
   document.getElementById('carpage').classList.add('on');
-  controls.autoRotate=false;controls.reset();
-  camera.position.set(4.2,1.4,4.9);
-  resize();
+  document.getElementById('cp-trim').textContent=c.trim;
+  document.getElementById('cp-name').textContent=c.name;
+  document.getElementById('cp-price').textContent=c.price;
+  document.getElementById('sp-eng').textContent=c.eng;
+  document.getElementById('sp-pow').textContent=c.pow;
+  document.getElementById('sp-acc').textContent=c.acc;
+  document.getElementById('sp-max').textContent=c.max;
+  document.getElementById('cp-desc').textContent=c.desc;
+  const ld=document.getElementById('cp-load');
+  ld.style.display='block';ld.textContent='Загружаю 3D…';
   document.getElementById('carpage').scrollIntoView({behavior:'smooth'});
+  resize();
+  loadCar(c,car=>{
+    showCar(c);
+    ld.style.display='none';
+    controls.autoRotate=false;
+    resize();
+  },);
 }
-function closeCar(){
-  mode='hero';
+document.getElementById('cp-back').onclick=()=>{
+  mode='hero';heroSpin=true;
   document.getElementById('carpage').classList.remove('on');
   document.getElementById('hero-stage').appendChild(stage);
   controls.autoRotate=true;
   resize();
   document.getElementById('hero').scrollIntoView({behavior:'smooth'});
-}
-document.getElementById('cp-back').onclick=closeCar;
-
-function setTrim(i){
-  const t=TRIMS[i];current=i;
-  if(car)bodyMat.color.setHex(t.color);
-  document.getElementById('cp-trim').textContent=t.trim;
-  document.getElementById('cp-name').textContent=t.name;
-  document.getElementById('cp-price').textContent=t.price;
-  document.getElementById('cp-desc').textContent=t.desc;
-  const dots=document.getElementById('cp-dots');dots.innerHTML='';
-  TRIMS.forEach((tr,j)=>{
-    const d=document.createElement('i');
-    d.style.background='#'+tr.color.toString(16).padStart(6,'0');
-    if(j===i)d.className='on';
-    d.title=tr.trim;
-    d.onclick=()=>setTrim(j);
-    dots.appendChild(d);
-  });
-}
+};
 </script>
 </body>
 </html>
