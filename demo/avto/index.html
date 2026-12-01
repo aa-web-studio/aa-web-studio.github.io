@@ -51,19 +51,19 @@ header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .btn:hover{transform:translateY(-2px);background:var(--acc2)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent}
-.scrollhint{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translate(-50%,7px)}}
-/* drawer — узкая элегантная панель на тёмном мраморе */
-#drawer{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+/* drawer — кнопка-язычок на стыке зала и белой секции, панель выезжает из неё вниз */
+#drawer{position:absolute;left:0;right:0;top:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 #drawer.hide{display:none}
 #drawer-tab{pointer-events:auto;width:min(720px,100%);background:rgba(22,23,27,.92);backdrop-filter:blur(10px);color:#e8e6e1;border:none;
-border-top:1px solid rgba(194,40,35,.55);border-radius:16px 16px 0 0;padding:16px 30px;
-font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:5px;cursor:pointer;box-shadow:0 -14px 40px rgba(0,0,0,.45);transition:background .2s}
-#drawer-tab:hover{background:rgba(30,31,36,.95)}
-#drawer.open #drawer-tab{order:2;border-top:none;border-bottom:1px solid rgba(194,40,35,.55);border-radius:0 0 16px 16px}
-#drawer-panel{pointer-events:auto;order:1;width:min(720px,100%);max-height:58vh;background:linear-gradient(180deg,#1c1d22,#131418);backdrop-filter:blur(14px);
-border-top:1px solid rgba(194,40,35,.55);box-shadow:0 -18px 50px rgba(0,0,0,.5);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .35s;display:flex;flex-direction:column}
-#drawer.open #drawer-panel{transform:translateY(0)}
+border-bottom:1px solid rgba(194,40,35,.55);border-radius:0 0 16px 16px;padding:16px 30px;
+font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:5px;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.25);transition:background .2s}
+#drawer-tab:hover{background:rgba(30,31,36,.97)}
+#drawer-panel{pointer-events:auto;order:2;width:min(720px,100%);max-height:58vh;background:linear-gradient(180deg,#1c1d22,#131418);backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(194,40,35,.55);box-shadow:0 24px 60px rgba(0,0,0,.35);border-radius:0 0 20px 20px;
+transform:translateY(-108%);opacity:0;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .3s;display:flex;flex-direction:column}
+#drawer.open #drawer-panel{transform:translateY(0);opacity:1}
 #drawer-panel h3{font-family:var(--serif);font-weight:500;font-size:19px;padding:18px 18px 8px;color:#f0eeea}
 #drawer-panel h3 small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9a9da3;margin-top:4px}
 #drawer-filters{display:flex;gap:8px;padding:4px 18px 12px;flex-wrap:wrap}
@@ -129,6 +129,13 @@ footer b{color:var(--text)}
 .steps3 p{color:var(--dim);font-size:13.5px;line-height:1.7}
 .revealup{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .revealup.on{opacity:1;transform:none}
+/* анимации появления */
+@keyframes rise{to{opacity:1;transform:none}}
+#intro .k,#intro h1,#intro .lead,#intro .hero-cta{opacity:0;transform:translateY(24px);animation:rise .85s cubic-bezier(.22,.9,.3,1) forwards}
+#intro h1{animation-delay:.12s}
+#intro .lead{animation-delay:.24s}
+#intro .hero-cta{animation-delay:.38s}
+#carpage.on{animation:rise .55s cubic-bezier(.22,.9,.3,1)}
 </style>
 </head>
 <body>
@@ -155,7 +162,12 @@ footer b{color:var(--text)}
 </section>
 <section id="hero">
   <div id="hero-stage"></div>
+  <div class="scrollhint">листай вниз</div>
+</section>
+
+<section id="story-1" class="story">
   <div id="drawer">
+    <button id="drawer-tab">КОЛЛЕКЦИЯ · 10 МАШИН ▼</button>
     <div id="drawer-panel">
       <h3>Коллекция<small>выбери машину — откроется в 3D</small></h3>
       <div id="drawer-filters">
@@ -165,12 +177,7 @@ footer b{color:var(--text)}
       </div>
       <div id="drawer-list"></div>
     </div>
-    <button id="drawer-tab">КОЛЛЕКЦИЯ · 10 МАШИН ▲</button>
   </div>
-  <div class="scrollhint">листай вниз</div>
-</section>
-
-<section id="story-1" class="story">
   <div class="revealup">
     <div class="k">Салон</div>
     <h2>Это не сайт.<br>Это <em>шоурум</em>, который всегда открыт</h2>
@@ -298,14 +305,14 @@ const camera=new THREE.PerspectiveCamera(38,2,0.1,300);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.22;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
 
-const key=new THREE.DirectionalLight(0xffffff,2.0);
+const key=new THREE.DirectionalLight(0xffffff,2.5);
 key.position.set(5,9,4);
 key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);
@@ -314,7 +321,7 @@ key.shadow.bias=-0.0004;
 scene.add(key);
 const fill=new THREE.DirectionalLight(0xdfe6ef,.5);
 fill.position.set(-6,4,-5);scene.add(fill);
-scene.add(new THREE.AmbientLight(0xffffff,.28));
+scene.add(new THREE.AmbientLight(0xffffff,.34));
 
 const shTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
  const gr=g.createRadialGradient(128,128,10,128,128,128);
@@ -444,7 +451,7 @@ document.querySelectorAll('.revealup').forEach(el=>io.observe(el));
 // ===== drawer =====
 const drawer=document.getElementById('drawer');
 const tab=document.getElementById('drawer-tab');
-tab.onclick=()=>{drawer.classList.toggle('open');tab.textContent=drawer.classList.contains('open')?'КОЛЛЕКЦИЯ · 10 МАШИН ▼':'КОЛЛЕКЦИЯ · 10 МАШИН ▲';};
+tab.onclick=()=>{drawer.classList.toggle('open');tab.textContent=drawer.classList.contains('open')?'КОЛЛЕКЦИЯ · 10 МАШИН ▲':'КОЛЛЕКЦИЯ · 10 МАШИН ▼';};
 document.getElementById('hero-open').onclick=e=>{e.preventDefault();drawer.classList.add('open');};
 
 const list=document.getElementById('drawer-list');
