@@ -1,0 +1,28 @@
+name: Update FX
+
+on:
+  schedule:
+    - cron: "5 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Belarusbank rates
+        run: python3 scripts/update_fx.py
+      - name: Commit if changed
+        run: |
+          git config user.name "fx-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add js/fx.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "fx: daily rates from belarusbank.by"
+            git push
+          fi

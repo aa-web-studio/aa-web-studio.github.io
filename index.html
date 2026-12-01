@@ -333,12 +333,14 @@
     </div>
   </footer>
 
-  <script src="js/projects-data.js?v=13"></script>
+  <script src="js/projects-data.js?v=14"></script>
   <script src="js/main.js?v=2"></script>
+  <script src="js/fx.js?v=1"></script>
   <script src="js/protect.js"></script>
   <script>
-    /* Превью 3 лучших работ на главной — из того же списка проектов */
-    document.addEventListener("DOMContentLoaded", function () {
+    /* Превью 3 лучших работ на главной — из того же списка проектов.
+       Вынесено в функцию, чтобы перерисовать при обновлении курса (fx-update) */
+    function renderFeatured() {
       var grid = document.getElementById("featured-grid");
       if (!grid || typeof SITE_PROJECTS === "undefined") return;
 
@@ -373,7 +375,9 @@
       grid.querySelectorAll(".reveal").forEach(function (el) {
         el.classList.add("visible");
       });
-    });
+    }
+    document.addEventListener("DOMContentLoaded", renderFeatured);
+    document.addEventListener("fx-update", renderFeatured);
   </script>
 </body>
 </html>

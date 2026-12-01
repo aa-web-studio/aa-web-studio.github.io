@@ -20,6 +20,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var state = { category: "all", sort: "popular" };
 
+  /* при обновлении курса (fx.js тянет свежий fx.json) — перерисовать цены */
+  document.addEventListener("fx-update", function () { render(); });
+
   function esc(str) {
     var div = document.createElement("div");
     div.textContent = str;
