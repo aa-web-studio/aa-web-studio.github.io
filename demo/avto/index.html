@@ -314,6 +314,10 @@ loader.setDRACOLoader(draco);
 
 const cache={};
 let current=null, mode='hero';
+/* вращаем не саму машину, а пивот: центр многих моделей не в нуле —
+   из-за этого машина «сьёбывала» с подиума по кругу */
+const pivot=new THREE.Group();
+scene.add(pivot);
 
 const stage=document.createElement('div');
 stage.style.cssText='position:absolute;inset:0';
@@ -388,14 +392,14 @@ function loadCar(c,cb){
   });
 }
 function showCar(c){
-  if(current)scene.remove(current);
+  if(current)pivot.remove(current);
   current=cache[c.id]||null;
-  if(current)scene.add(current);
+  if(current)pivot.add(current);
   frameCamera();
 }
 function tick(){
   requestAnimationFrame(tick);
-  if(mode==='hero'&&current)current.rotation.y+=.0022;
+  if(mode==='hero')pivot.rotation.y+=.0022;
   controls.update();
   renderer.render(scene,camera);
 }
@@ -437,13 +441,13 @@ const sk2=new THREE.DirectionalLight(0xffffff,1.0);sk2.position.set(-4,3,-4);sna
 const snapCam=new THREE.PerspectiveCamera(36,520/340,.1,300);
 function snapshot(c,car){
   const wasCurrent=(current===car);
-  if(wasCurrent)scene.remove(car);
+  if(wasCurrent)pivot.remove(car);
   snapScene.add(car);
   snapCam.position.set(5.4,1.9,6.0);snapCam.lookAt(0,.7,0);
   snapR.render(snapScene,snapCam);
   const url=snapR.domElement.toDataURL('image/jpeg',.88);
   snapScene.remove(car);
-  if(wasCurrent)scene.add(car);
+  if(wasCurrent)pivot.add(car);
   setRowCover(c,url);
 }
 function makeCover(c){
