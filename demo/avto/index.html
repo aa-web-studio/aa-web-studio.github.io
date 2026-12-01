@@ -35,7 +35,7 @@ header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 #hero-stage canvas{width:100%;height:100%;display:block}
 .hero-inner{position:relative;z-index:5;padding:0 22px 9vh;text-align:center;pointer-events:none}
 .hero-inner .k{font-size:10.5px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;font-weight:800}
-.hero-inner h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6.5vw,74px);line-height:1.05;margin:14px auto}
+.hero-inner h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6.5vw,72px);line-height:1.05;margin:14px auto}
 .hero-inner h1 em{font-style:italic;color:var(--acc2)}
 .hero-inner p{color:var(--dim);font-size:15px;max-width:520px;margin:0 auto;line-height:1.7}
 .hero-cta{display:flex;gap:12px;justify-content:center;margin-top:26px;pointer-events:auto;flex-wrap:wrap}
@@ -45,25 +45,26 @@ header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .btn.ghost:hover{border-color:var(--acc2);background:transparent}
 .scrollhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translate(-50%,7px)}}
-/* collection */
-#collection{padding:90px 22px 60px;justify-content:center;max-width:1200px;margin:0 auto;width:100%}
-.k{font-size:10.5px;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;font-weight:800}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4.5vw,44px);margin:10px 0 30px}
-h2 em{font-style:italic;color:var(--acc2)}
-.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.car{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;
-transition:transform .25s,border-color .25s;display:flex;flex-direction:column;text-align:left;font-family:var(--sans);color:var(--text)}
-.car:hover{transform:translateY(-5px);border-color:rgba(224,82,77,.45)}
-.car .cov{background:linear-gradient(180deg,#191b1f,#101115);min-height:150px;display:flex;align-items:center;justify-content:center;padding:8px}
-.car .cov img{width:100%;height:auto;display:block;border-radius:10px}
-.car .cov .ph3d{color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.car .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
-.car .nm{font-family:var(--serif);font-size:19px}
-.car .trim{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
-.car .spec{font-size:12px;color:var(--dim);line-height:1.6}
-.car .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
-.car .pr{font-family:var(--serif);font-size:18px}
-.car .go{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);font-weight:800;white-space:nowrap}
+/* drawer — выдвижной выбор машин */
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex;align-items:stretch;pointer-events:none}
+#drawer-tab{pointer-events:auto;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);
+background:var(--acc);color:#fff;border:none;border-radius:14px 0 0 14px;padding:22px 10px;
+font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:3px;cursor:pointer;box-shadow:-6px 0 24px rgba(0,0,0,.5)}
+#drawer-panel{pointer-events:auto;width:min(330px,88vw);background:rgba(19,20,24,.97);backdrop-filter:blur(12px);
+border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column}
+#drawer.open #drawer-panel{transform:translateX(0)}
+#drawer-panel h3{font-family:var(--serif);font-weight:500;font-size:19px;padding:16px 18px 10px}
+#drawer-panel h3 small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-top:4px}
+#drawer-list{overflow-y:auto;flex:1;padding-bottom:14px}
+.row{display:flex;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);
+padding:12px 18px;cursor:pointer;font-family:var(--sans);color:var(--text);transition:background .2s}
+.row:hover{background:rgba(224,82,77,.08)}
+.row .cov{width:96px;height:64px;border-radius:9px;background:linear-gradient(160deg,#191b1f,#0f1013);flex:none;
+display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:9px;letter-spacing:2px;text-transform:uppercase;overflow:hidden}
+.row .cov img{width:100%;height:100%;object-fit:cover;display:block}
+.row .in b{display:block;font-family:var(--serif);font-weight:500;font-size:15px}
+.row .in span{font-size:11px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase}
+.row .in .pr{display:block;margin-top:5px;font-size:13px;color:var(--acc2);font-weight:700}
 /* car page */
 #carpage{display:none;padding:84px 22px 40px;max-width:1200px;margin:0 auto;width:100%;justify-content:center}
 #carpage.on{display:flex}
@@ -101,11 +102,19 @@ footer b{color:var(--text)}
     <span><b>MV MOTORS</b><small>автосалон · 3D-витрина</small></span>
   </a>
   <nav>
-    <a href="#collection">Коллекция</a>
     <a href="#cta">Заказ</a>
   </nav>
   <a class="hp" href="tel:+375333666391">+375 (33) 366-63-91</a>
 </header>
+
+<!-- выдвижная вкладка выбора машин -->
+<div id="drawer">
+  <button id="drawer-tab">МАШИНЫ · 10 ◂</button>
+  <div id="drawer-panel">
+    <h3>Коллекция<small>выбери машину — откроется в 3D</small></h3>
+    <div id="drawer-list"></div>
+  </div>
+</div>
 
 <main>
 <section id="hero">
@@ -113,19 +122,13 @@ footer b{color:var(--text)}
   <div class="hero-inner">
     <div class="k">Демо-витрина MV Studio</div>
     <h1>Машины, которые <em>можно покрутить</em></h1>
-    <p>Не фото — живые 3D-модели прямо на сайте. Листай вниз, выбирай машину и вращай её пальцем.</p>
+    <p>Не фото — живые 3D-модели прямо на сайте. Открой вкладку справа, выбери из 10 машин и вращай её пальцем.</p>
     <div class="hero-cta">
-      <a class="btn" href="#collection">Смотреть коллекцию</a>
+      <a class="btn" href="#" id="hero-open">Выбрать машину</a>
       <a class="btn ghost" href="#cta">Заказать звонок</a>
     </div>
   </div>
   <div class="scrollhint">листай вниз</div>
-</section>
-
-<section id="collection">
-  <div class="k">Коллекция</div>
-  <h2>Четыре машины — <em>четыре характера</em></h2>
-  <div class="cars" id="cars"></div>
 </section>
 
 <section id="carpage">
@@ -151,7 +154,7 @@ footer b{color:var(--text)}
       <div class="cp-cta">
         <a class="btn" href="tel:+375333666391">Позвонить</a>
         <a class="btn ghost" href="https://t.me/Andrey_AlexandrovichAA" target="_blank" rel="noopener">Telegram</a>
-        <button class="back" id="cp-back">← К коллекции</button>
+        <button class="back" id="cp-back">← К витрине</button>
       </div>
     </div>
   </div>
@@ -160,7 +163,7 @@ footer b{color:var(--text)}
 <section id="cta">
   <div class="k">Под заказ</div>
   <h2>Хотите такую же <em>витрину для своего бизнеса?</em></h2>
-  <p>Это демо сделала студия MV Studio: 3D-машины, презентационная прокрутка, страница товара — как у дорогих автосалонов.</p>
+  <p>Это демо сделала студия MV Studio: 10 машин в 3D, выдвижной каталог, презентационная прокрутка — как у дорогих автосалонов.</p>
   <div class="hero-cta">
     <a class="btn" href="tel:+375333666391">+375 (33) 366-63-91</a>
     <a class="btn ghost" href="https://t.me/Andrey_AlexandrovichAA" target="_blank" rel="noopener">Написать в Telegram</a>
@@ -170,7 +173,7 @@ footer b{color:var(--text)}
 
 <footer>
   <b>MV MOTORS</b> — демо-витрина, собрана студией <b>MV Studio</b><br>
-  3D-модели из открытых источников (Ford GT40, Dodge Challenger R/T, BMW M8, Toyota Supra MK4). Цены — демонстрационные.
+  3D-модели из открытых источников. Цены и комплектации — демонстрационные.
 </footer>
 
 <script type="importmap">
@@ -184,22 +187,40 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const CARS=[
- {id:'gt40', file:'models/gt40.glb', name:'FORD GT40', trim:'1969 · Le Mans Classic',
+ {id:'gt40', file:'models/gt40.glb', name:'FORD GT40', trim:'1969 · Ле-Ман',
   price:'от 4 500 000 ₽', eng:'7.0 V8', pow:'435 л.с.', acc:'4.9 с', max:'285 км/ч',
-  desc:'Легенда «Ле-Мана»: машина, которая четыре раза подряд обошла Ferrari на её же поле. Узкий, низкий, громкий — в 3D видно каждую заклёпку.'},
- {id:'challenger', file:'models/challenger.glb', name:'DODGE CHALLENGER R/T', trim:'американский масл-кар',
-  price:'от 3 800 000 ₽', eng:'5.7 V8 HEMI', pow:'375 л.с.', acc:'5.8 с', max:'250 км/ч',
-  desc:'Здоровенный американец с рычанием V8. Широкий, дерзкий, с капотом длиной в причал — крутани и посмотри на него сзади.'},
+  desc:'Легенда «Ле-Мана»: четыре раза подряд обошла Ferrari на её же поле. Низкий, узкий, громкий — в 3D видно каждую заклёпку.'},
+ {id:'aventador', file:'models/aventador.glb', name:'LAMBORGHINI AVENTADOR', trim:'V12 · итальянский клин',
+  price:'от 12 000 000 ₽', eng:'6.5 V12', pow:'700 л.с.', acc:'2.9 с', max:'350 км/ч',
+  desc:'Клин из Сант-Агата: ножницы дверей по желанию, рёв V12 за спиной. Самая театральная машина коллекции.'},
  {id:'m8', file:'models/m8.glb', name:'BMW M8 COMPETITION', trim:'купе · полный привод',
   price:'от 6 200 000 ₽', eng:'4.4 V8', pow:'625 л.с.', acc:'3.2 с', max:'305 км/ч',
-  desc:'Гранд-турер на каждый день: кожа, карбон и 625 лошадей. Самая технологичная машина в коллекции — рассмотри решётку и оптику вблизи.'},
+  desc:'Гранд-турер на каждый день: кожа, карбон и 625 лошадей. Рассмотри решётку и оптику вблизи — детализация в 3D то, что надо.'},
+ {id:'bolide', file:'models/bolide.glb', name:'BUGATTI BOLIDE', trim:'трековый прототип',
+  price:'цена по запросу', eng:'8.0 W16', pow:'1850 л.с.', acc:'2.2 с', max:'500+ км/ч',
+  desc:'Вагон скорости без номеров и компромиссов: 1850 л.с. на трек. На дорогу общего пользования не пустят — а у нас покрутить можно.'},
  {id:'supra', file:'models/supra.glb', name:'TOYOTA SUPRA MK4', trim:'JDM-легенда · 2JZ-GTE',
   price:'от 3 200 000 ₽', eng:'3.0 R6 битурбо', pow:'326 л.с.', acc:'4.6 с', max:'285 км/ч',
-  desc:'Мотор, который держит 1000 л.с. на стоковом блоке. Культ 90-х, Форсаж и тюнинг-сцена — легенда, которую узнают с одного силуэта.'}
+  desc:'Мотор, который держит 1000 л.с. на стоковом блоке. Культ 90-х, «Форсаж» и тюнинг-сцена — узнаётся с одного силуэта.'},
+ {id:'roadster', file:'models/roadster.glb', name:'TESLA ROADSTER', trim:'электро · полный привод',
+  price:'от 5 000 000 ₽', eng:'3 электромотора', pow:'1020 л.с.', acc:'2.1 с', max:'400+ км/ч',
+  desc:'Тихий, но злой: ускорение сильнее, чем у гиперкаров на бензине. Ни выхлопа, ни коробки — только ты и тяга.'},
+ {id:'challenger', file:'models/challenger.glb', name:'DODGE CHALLENGER R/T', trim:'американский масл-кар',
+  price:'от 3 800 000 ₽', eng:'5.7 V8 HEMI', pow:'375 л.с.', acc:'5.8 с', max:'250 км/ч',
+  desc:'Здоровенный американец с рычанием V8. Широкий, дерзкий, с капотом длиной в причал — крутани и посмотри сзади.'},
+ {id:'lancia', file:'models/lancia.glb', name:'LANCIA 037 STRADALE', trim:'1982 · ралли-группа B',
+  price:'от 2 700 000 ₽', eng:'2.0 R4 компрессор', pow:'205 л.с.', acc:'5.4 с', max:'240 км/ч',
+  desc:'Гомологационная спецверсия раллийного монстра группы B. Последняя заднеприводная машина, победившая полноприводных в WRC.'},
+ {id:'bmw8', file:'models/bmw8.glb', name:'BMW 8-СЕРИЯ', trim:'2018 · купе',
+  price:'от 5 400 000 ₽', eng:'4.4 V8', pow:'530 л.с.', acc:'3.9 с', max:'305 км/ч',
+  desc:'Большое купе на дальнюю дистанцию: премиум, тяга снизу и силуэт, который в 3D смотрится лучше любого фото.'},
+ {id:'concept', file:'models/concept.glb', name:'VETTORE CONCEPT', trim:'концепт · дизайн-прототип',
+  price:'цена по запросу', eng:'электро', pow:'700 л.с.', acc:'—', max:'—',
+  desc:'Дизайн-концепт без рамок: то, каким автосалон видит будущее. Крутани — с каждой стороны свой характер.'}
 ];
 
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(38,2,0.1,200);
+const camera=new THREE.PerspectiveCamera(38,2,0.1,300);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -209,7 +230,6 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-scene.environmentIntensity=1.1;
 
 const key=new THREE.DirectionalLight(0xffffff,2.0);
 key.position.set(5,9,4);
@@ -222,7 +242,6 @@ const fill=new THREE.DirectionalLight(0xdfe6ef,.5);
 fill.position.set(-6,4,-5);scene.add(fill);
 scene.add(new THREE.AmbientLight(0xffffff,.28));
 
-// polished platform + soft shadow
 const shTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
  const gr=g.createRadialGradient(128,128,10,128,128,128);
  gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');
@@ -239,12 +258,9 @@ const draco=new DRACOLoader();
 draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 loader.setDRACOLoader(draco);
 
-const cache={};        // id -> normalized car group (added to cache scene clones on demand)
-let current=null;      // car object in scene
-let mode='hero';
-let heroSpin=true;
+const cache={};
+let current=null, mode='hero';
 
-// stage travels between hero and viewer
 const stage=document.createElement('div');
 stage.style.cssText='position:absolute;inset:0';
 stage.appendChild(renderer.domElement);
@@ -267,20 +283,39 @@ function resize(){
 }
 addEventListener('resize',resize);
 
+// плотный бокс модели: игнорируем гигантские плоскости (земля/фон в файлах) — из-за них машина «съёбывала» с платформы
+function tightBox(car){
+  car.updateMatrixWorld(true);
+  const rough=new THREE.Box3().setFromObject(car);
+  const roughMax=rough.getSize(new THREE.Vector3()).length()||1;
+  const box=new THREE.Box3();box.makeEmpty();
+  const tmp=new THREE.Box3();const s=new THREE.Vector3();
+  car.traverse(o=>{
+    if(!o.isMesh||!o.geometry)return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+    tmp.getSize(s);
+    const mn=Math.min(s.x,s.y,s.z), mx=Math.max(s.x,s.y,s.z);
+    if(mx>roughMax*0.8 && mn<mx*0.02)return; // плоскость-пол/фон
+    box.union(tmp);
+  });
+  if(box.isEmpty())box.copy(rough);
+  return box;
+}
 function normalize(car){
-  const box=new THREE.Box3().setFromObject(car);
-  const size=box.getSize(new THREE.Vector3());
+  const b=tightBox(car);
+  const size=b.getSize(new THREE.Vector3());
   const maxDim=Math.max(size.x,size.y,size.z)||1;
-  const s=4.6/maxDim;
-  car.scale.multiplyScalar(s);
-  const b=new THREE.Box3().setFromObject(car);
-  const c=b.getCenter(new THREE.Vector3());
-  car.position.x-=c.x;car.position.z-=c.z;car.position.y-=b.min.y;
+  const scale=4.6/maxDim;
+  car.scale.multiplyScalar(scale);
+  const b2=tightBox(car);
+  const c=b2.getCenter(new THREE.Vector3());
+  car.position.x-=c.x;car.position.z-=c.z;car.position.y-=b2.min.y;
 }
 function frameCamera(){
-  const b=new THREE.Box3().setFromObject(current);
+  const b=tightBox(current);
   const size=b.getSize(new THREE.Vector3());
-  const maxDim=Math.max(size.x,size.y,size.z);
+  const maxDim=Math.max(size.x,size.y,size.z)||4.6;
   const d=maxDim*1.35;
   controls.target.set(0,size.y*.5,0);
   controls.minDistance=maxDim*.9;controls.maxDistance=maxDim*3;
@@ -290,11 +325,13 @@ function loadCar(c,cb){
   if(cache[c.id]){cb(cache[c.id]);return;}
   loader.load(c.file,gltf=>{
     const car=gltf.scene;
-    car.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;}});
+    car.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
     normalize(car);
     cache[c.id]=car;
     cb(car);
-  },e=>{if(e.total&&cb.progress)cb.progress(e.loaded/e.total);});
+  },e=>{
+    if(e.total&&c.onprogress)c.onprogress(e.loaded/e.total);
+  });
 }
 function showCar(c){
   if(current)scene.remove(current);
@@ -304,26 +341,33 @@ function showCar(c){
 }
 function tick(){
   requestAnimationFrame(tick);
-  if(mode==='hero'&&heroSpin&&current)current.rotation.y+=.0022;
+  if(mode==='hero'&&current)current.rotation.y+=.0022;
   controls.update();
   renderer.render(scene,camera);
 }
 resize();tick();
 
-// ===== collection grid with snapshot covers =====
-const grid=document.getElementById('cars');
-const cards={};
-CARS.forEach(c=>{
-  const d=document.createElement('button');d.className='car';
-  d.innerHTML=`<span class="cov"><span class="ph3d">3D · загружаю…</span></span>
-   <span class="body"><span class="trim">${c.trim}</span><span class="nm">${c.name}</span>
-   <span class="spec">${c.eng} · ${c.pow} · ${c.acc} до сотни</span>
-   <span class="ft"><span class="pr">${c.price}</span><span class="go">Смотреть в 3D →</span></span></span>`;
-  d.onclick=()=>openCar(c);
-  grid.appendChild(d);
-  cards[c.id]=d;
-});
+// ===== drawer =====
+const drawer=document.getElementById('drawer');
+const tab=document.getElementById('drawer-tab');
+tab.onclick=()=>{drawer.classList.toggle('open');};
+document.getElementById('hero-open').onclick=e=>{e.preventDefault();drawer.classList.add('open');};
 
+const list=document.getElementById('drawer-list');
+const rows={};
+CARS.forEach(c=>{
+  const d=document.createElement('button');d.className='row';
+  d.innerHTML=`<span class="cov">3D · скоро</span>
+   <span class="in"><b>${c.name}</b><span>${c.trim}</span><span class="pr">${c.price}</span></span>`;
+  d.onclick=()=>{openCar(c);drawer.classList.remove('open');};
+  list.appendChild(d);
+  rows[c.id]=d;
+});
+function setRowCover(c,url){
+  rows[c.id].querySelector('.cov').innerHTML=`<img alt="${c.name}" src="${url}">`;
+}
+
+// ===== snapshots: cover = снимок этой же 3D-модели =====
 const snapR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 snapR.setSize(520,340);
 snapR.toneMapping=THREE.ACESFilmicToneMapping;
@@ -332,37 +376,36 @@ const snapScene=new THREE.Scene();
 snapScene.add(new THREE.HemisphereLight(0xffffff,0x232529,1.15));
 const sk=new THREE.DirectionalLight(0xffffff,2.2);sk.position.set(4,6,3);snapScene.add(sk);
 const sk2=new THREE.DirectionalLight(0xffffff,1.0);sk2.position.set(-4,3,-4);snapScene.add(sk2);
-const snapCam=new THREE.PerspectiveCamera(36,520/340,.1,200);
-
+const snapCam=new THREE.PerspectiveCamera(36,520/340,.1,300);
 function snapshot(c,car){
   const wasCurrent=(current===car);
-  scene.remove(car);snapScene.add(car);
+  if(wasCurrent)scene.remove(car);
+  snapScene.add(car);
   snapCam.position.set(5.4,1.9,6.0);snapCam.lookAt(0,.7,0);
   snapR.render(snapScene,snapCam);
   const url=snapR.domElement.toDataURL('image/jpeg',.88);
   snapScene.remove(car);
   if(wasCurrent)scene.add(car);
-  cards[c.id].querySelector('.cov').innerHTML=`<img alt="${c.name}" src="${url}">`;
+  setRowCover(c,url);
 }
-function preload(c){
-  loadCar(c,car=>{ if(c.covered)return; c.covered=true; snapshot(c,car); if(current===null){showCar(c);} });
+function makeCover(c){
+  if(c.covered)return;
+  loadCar(c,car=>{c.covered=true;snapshot(c,car);});
 }
 
-// load first car for hero right away, others in background queue
-showCarPlaceHolder();
-function showCarPlaceHolder(){
-  loadCar(CARS[0],car=>{ showCar(CARS[0]); snapshot(CARS[0],car); CARS[0].covered=true; });
-}
+// первая машина в hero сразу
+loadCar(CARS[0],car=>{showCar(CARS[0]);CARS[0].covered=true;snapshot(CARS[0],car);});
+// остальные — по очереди в фоне (обложки появятся сами)
 let qi=1;
-const q=setInterval(()=>{
-  if(qi>=CARS.length){clearInterval(q);return;}
-  const c=CARS[qi++];
-  loadCar(c,car=>{ if(!c.covered){c.covered=true;snapshot(c,car);} });
-},3500);
+const bg=setInterval(()=>{
+  if(qi>=CARS.length){clearInterval(bg);return;}
+  makeCover(CARS[qi++]);
+},4000);
 
 // ===== car page =====
+const cpLoad=document.getElementById('cp-load');
 function openCar(c){
-  mode='car';heroSpin=false;
+  mode='car';
   document.getElementById('viewer-box').appendChild(stage);
   document.getElementById('carpage').classList.add('on');
   document.getElementById('cp-trim').textContent=c.trim;
@@ -373,19 +416,20 @@ function openCar(c){
   document.getElementById('sp-acc').textContent=c.acc;
   document.getElementById('sp-max').textContent=c.max;
   document.getElementById('cp-desc').textContent=c.desc;
-  const ld=document.getElementById('cp-load');
-  ld.style.display='block';ld.textContent='Загружаю 3D…';
+  cpLoad.style.display='block';cpLoad.textContent='Загружаю 3D…';
+  c.onprogress=p=>{cpLoad.textContent='Загружаю 3D… '+Math.round(p*100)+'%';};
   document.getElementById('carpage').scrollIntoView({behavior:'smooth'});
   resize();
   loadCar(c,car=>{
     showCar(c);
-    ld.style.display='none';
+    cpLoad.style.display='none';
     controls.autoRotate=false;
     resize();
-  },);
+    if(!c.covered){c.covered=true;snapshot(c,car);}
+  });
 }
 document.getElementById('cp-back').onclick=()=>{
-  mode='hero';heroSpin=true;
+  mode='hero';
   document.getElementById('carpage').classList.remove('on');
   document.getElementById('hero-stage').appendChild(stage);
   controls.autoRotate=true;
