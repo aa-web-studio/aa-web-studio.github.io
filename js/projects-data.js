@@ -299,27 +299,28 @@ var SITE_PROJECTS = [
 ];
 
 /* ============================================================
-   ЦЕНЫ В ₽ И USDT РЯДОМ С BYN
-   Курс BYN округлённый, обновляется вручную: rub — рублей за 1 BYN,
-   usd — долларов (≈ USDT) за 1 BYN.
+   ЦЕНЫ В ₽ И $ РЯДОМ С BYN
+   Всё привязано к доллару (реальный курс, обновляется вручную):
+     bynUsd  — долларов за 1 BYN (курс Нацбанка РБ ~3,0-3,3 BYN/$)
+     usdRub  — рублей за 1 доллар
+   Пример: 300 BYN = 300*0.31 = $93 = ~7 400 ₽
    ============================================================ */
-var FX_BYN = { rub: 26.5, usd: 0.3 };
+var FX_BYN = { bynUsd: 0.31, usdRub: 80 };
 
 function _fmt(n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 }
-/* Полный вариант для карточек портфолио: "от 300 BYN · ≈ ₽8 000 · ≈ 90 USDT" */
+/* Полный вариант для карточек портфолио: "от 300 BYN · ≈ ₽7 400 · ≈ $95" */
 function priceFull(price) {
   var num = parseFloat(String(price).replace(/[^\d.]/g, ""));
   if (!num) return price || "";
-  var rub = Math.round((num * FX_BYN.rub) / 100) * 100;
-  var usd = Math.round((num * FX_BYN.usd) / 5) * 5;
-  return price + " · ≈ ₽" + _fmt(rub) + " · ≈ " + usd + "\u00a0USDT";
+  var usd = Math.round(num * FX_BYN.bynUsd);
+  var rub = Math.round((usd * FX_BYN.usdRub) / 100) * 100;
+  return price + " · ≈ ₽" + _fmt(rub) + " · ≈ $" + _fmt(usd);
 }
-/* Короткий вариант для чипов на главной: "от 300 BYN ≈ 90 USDT" */
+/* Короткий вариант для чипов на главной: "от 300 BYN ≈ $95" */
 function priceShort(price) {
   var num = parseFloat(String(price).replace(/[^\d.]/g, ""));
   if (!num) return price || "";
-  var usd = Math.round((num * FX_BYN.usd) / 5) * 5;
-  return price + " ≈ " + usd + "\u00a0USDT";
+  return price + " ≈ $" + _fmt(Math.round(num * FX_BYN.bynUsd));
 }
