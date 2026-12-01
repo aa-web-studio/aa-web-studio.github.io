@@ -297,3 +297,29 @@ var SITE_PROJECTS = [
     img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=72&fit=crop",
   }
 ];
+
+/* ============================================================
+   ЦЕНЫ В ₽ И USDT РЯДОМ С BYN
+   Курс BYN округлённый, обновляется вручную: rub — рублей за 1 BYN,
+   usd — долларов (≈ USDT) за 1 BYN.
+   ============================================================ */
+var FX_BYN = { rub: 26.5, usd: 0.3 };
+
+function _fmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+}
+/* Полный вариант для карточек портфолио: "от 300 BYN · ≈ ₽8 000 · ≈ 90 USDT" */
+function priceFull(price) {
+  var num = parseFloat(String(price).replace(/[^\d.]/g, ""));
+  if (!num) return price || "";
+  var rub = Math.round((num * FX_BYN.rub) / 100) * 100;
+  var usd = Math.round((num * FX_BYN.usd) / 5) * 5;
+  return price + " · ≈ ₽" + _fmt(rub) + " · ≈ " + usd + "\u00a0USDT";
+}
+/* Короткий вариант для чипов на главной: "от 300 BYN ≈ 90 USDT" */
+function priceShort(price) {
+  var num = parseFloat(String(price).replace(/[^\d.]/g, ""));
+  if (!num) return price || "";
+  var usd = Math.round((num * FX_BYN.usd) / 5) * 5;
+  return price + " ≈ " + usd + "\u00a0USDT";
+}

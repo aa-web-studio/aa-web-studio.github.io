@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tags +
       "</div>" +
       (project.price
-        ? '<p class="work-price">Стоимость: <span>' + esc(project.price) + "</span></p>"
+        ? '<p class="work-price">Стоимость: <span>' + esc(priceFull(project.price)) + "</span></p>"
         : "") +
       '<div class="work-actions">' +
       (project.url

@@ -1358,3 +1358,17 @@ input[type="range"].calc-range::-moz-range-progress { height: 6px; border-radius
   .calc-row label { font-size: 13.5px; }
   .calc-price { font-size: 12.5px; }
 }
+
+/* Telegram-ник в шапке */
+.header-tg {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-right: 16px;
+  transition: color 0.2s;
+}
+.header-tg:hover { color: var(--text-bright); }
+@media (max-width: 900px) { .header-tg { display: none; } }
