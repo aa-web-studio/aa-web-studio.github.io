@@ -43,15 +43,15 @@ header .hp{color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .btn:hover{transform:translateY(-2px);background:var(--acc2)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--acc2);background:transparent}
-.scrollhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
+.scrollhint{position:absolute;bottom:74px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
 @keyframes bob{50%{transform:translate(-50%,7px)}}
-/* drawer — выбор машин снизу, панель выезжает вверх */
-#drawer{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+/* drawer — выбор машин в самом низу витрины (hero), панель выезжает вверх над машиной */
+#drawer{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 #drawer.hide{display:none}
 #drawer-tab{pointer-events:auto;background:var(--acc);color:#fff;border:none;border-radius:999px 999px 0 0;padding:14px 30px;
 font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:3px;cursor:pointer;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
 #drawer.open #drawer-tab{border-radius:0 0 999px 999px;order:2}
-#drawer-panel{pointer-events:auto;order:1;width:100%;max-height:58vh;background:rgba(19,20,24,.97);backdrop-filter:blur(12px);
+#drawer-panel{pointer-events:auto;order:1;width:100%;max-height:52vh;background:rgba(19,20,24,.97);backdrop-filter:blur(12px);
 border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .35s;display:flex;flex-direction:column}
 #drawer.open #drawer-panel{transform:translateY(0)}
 #drawer-panel h3{font-family:var(--serif);font-weight:500;font-size:19px;padding:16px 18px 10px}
@@ -126,15 +126,6 @@ footer b{color:var(--text)}
   <a class="hp" href="tel:+375333666391">+375 (33) 366-63-91</a>
 </header>
 
-<!-- вкладка выбора машин — снизу, панель выезжает вверх -->
-<div id="drawer">
-  <div id="drawer-panel">
-    <h3>Коллекция<small>выбери машину — откроется в 3D</small></h3>
-    <div id="drawer-list"></div>
-  </div>
-  <button id="drawer-tab">МАШИНЫ · 10 ▲</button>
-</div>
-
 <main>
 <section id="hero">
   <div id="hero-stage"></div>
@@ -146,6 +137,13 @@ footer b{color:var(--text)}
       <a class="btn" href="#" id="hero-open">Выбрать машину</a>
       <a class="btn ghost" href="#cta">Заказать звонок</a>
     </div>
+  </div>
+  <div id="drawer">
+    <div id="drawer-panel">
+      <h3>Коллекция<small>выбери машину — откроется в 3D</small></h3>
+      <div id="drawer-list"></div>
+    </div>
+    <button id="drawer-tab">МАШИНЫ · 10 ▲</button>
   </div>
   <div class="scrollhint">листай вниз</div>
 </section>
@@ -178,7 +176,7 @@ footer b{color:var(--text)}
     <div class="k">Как это работает</div>
     <h2>Три шага — и ты <em>внутри витрины</em></h2>
     <div class="steps3">
-      <div><b><i>Шаг 1</i>Открой вкладку снизу</b><p>Кнопка «МАШИНЫ · 10» всегда внизу экрана. Нажал — выдвинулся каталог с обложками каждой машины.</p></div>
+      <div><b><i>Шаг 1</i>Открой вкладку снизу</b><p>Кнопка «МАШИНЫ · 10» внизу витрины, под машиной. Нажал — выдвинулся каталог с обложками каждой машины.</p></div>
       <div><b><i>Шаг 2</i>Выбери машину</b><p>Машина открывается на своей странице: живое 3D, характеристики, двигатель, разгон и цена.</p></div>
       <div><b><i>Шаг 3</i>Крути и решай</b><p>Вращай пальцем, рассматривай со всех сторон. Понравилось — один звонок или Telegram, и машина твоя.</p></div>
     </div>
