@@ -413,7 +413,7 @@ function frameCamera(){
   const size=b.getSize(new THREE.Vector3());
   const maxDim=Math.max(size.x,size.y,size.z)||4.6;
   const d=maxDim*1.35;
-  const lift=maxDim*.14; // приподнимаем взгляд — машина садится в нижнюю часть кадра, сверху воздух
+  const lift=maxDim*.34; // приподнимаем взгляд сильно — машина уходит почти в самый низ кадра, сверху чистый зал
   controls.target.set(0,size.y*.5+lift,0);
   controls.minDistance=maxDim*.9;controls.maxDistance=maxDim*3;
   camera.position.set(d*.8,size.y*.55+maxDim*.18+lift,d*.8);
