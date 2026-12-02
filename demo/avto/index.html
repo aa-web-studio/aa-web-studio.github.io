@@ -47,20 +47,11 @@ background:linear-gradient(180deg,#2a2b30 0%,#1c1d20 55%,#4a4c52 100%);-webkit-b
 #intro .lead b{color:var(--text);font-weight:700}
 #intro .lead em{font-style:italic;font-family:var(--serif);font-size:1.08em;color:var(--text)}
 .hero-cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-/* витрина — тёмный мраморный зал, только машина, ничего поверх */
-#hero{justify-content:flex-end;overflow:hidden;border-top:1px solid var(--line);
- background:radial-gradient(120% 90% at 50% 0%,#212227 0%,#141519 52%,#0d0e11 100%)}
-#hero::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.85;
- background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.005' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 0.88 0 0 0 0 0.88 0 0 0 0 0.9 0 0 0 0.06 0'/></filter><rect width='800' height='800' filter='url(%23v)'/></svg>")}
-#hero-stage{position:absolute;inset:0}
-#hero-stage canvas{width:100%;height:100%;display:block}
-#hero .scrollhint{color:rgba(255,255,255,.42)}
+/* витрина убрана: первый экран — презентация, зал с крутящейся машиной удалён по решению Андрея */
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:15px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:var(--acc2)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc);background:transparent}
-.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:6;color:var(--dim);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s infinite}
-@keyframes bob{50%{transform:translate(-50%,7px)}}
 /* drawer — кнопка-язычок на стыке зала и белой секции, панель выезжает из неё вниз */
 #drawer{position:absolute;left:0;right:0;top:0;z-index:30;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 #drawer.hide{display:none}
@@ -169,11 +160,6 @@ footer b{color:var(--text)}
     <a class="btn ghost" href="#cta">Заказать звонок</a>
   </div>
 </section>
-<section id="hero">
-  <div id="hero-stage"></div>
-  <div class="scrollhint">листай вниз</div>
-</section>
-
 <section id="story-1" class="story">
   <div id="drawer">
     <button id="drawer-tab">КОЛЛЕКЦИЯ · 10 МАШИН ▼</button>
@@ -360,7 +346,7 @@ draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
 loader.setDRACOLoader(draco);
 
 const cache={};
-let current=null, mode='hero';
+let current=null;
 /* вращаем не саму машину, а пивот: центр многих моделей не в нуле —
    из-за этого машина «сьёбывала» с подиума по кругу */
 const pivot=new THREE.Group();
@@ -369,7 +355,7 @@ scene.add(pivot);
 const stage=document.createElement('div');
 stage.style.cssText='position:absolute;inset:0';
 stage.appendChild(renderer.domElement);
-document.getElementById('hero-stage').appendChild(stage);
+document.getElementById('viewer-box').appendChild(stage);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=.06;
@@ -380,7 +366,7 @@ controls.target.set(0,.6,0);
 camera.position.set(5.2,1.7,5.6);
 
 function resize(){
-  const box=mode==='hero'?document.getElementById('hero-stage'):document.getElementById('viewer-box');
+  const box=document.getElementById('viewer-box');
   const r=box.getBoundingClientRect();
   camera.aspect=Math.max(1,r.width)/Math.max(1,r.height);
   camera.updateProjectionMatrix();
@@ -449,7 +435,6 @@ function showCar(c){
 }
 function tick(){
   requestAnimationFrame(tick);
-  if(mode==='hero')pivot.rotation.y+=.0022;
   controls.update();
   renderer.render(scene,camera);
 }
@@ -519,10 +504,8 @@ function makeCover(c){
   loadCar(c,car=>{c.covered=true;snapshot(c,car);});
 }
 
-// первая машина в hero сразу
-loadCar(CARS[0],car=>{showCar(CARS[0]);CARS[0].covered=true;snapshot(CARS[0],car);});
-// остальные — по очереди в фоне (обложки появятся сами)
-let qi=1;
+// обложки машин — все по очереди в фоне (зала с живой машиной на главной больше нет)
+let qi=0;
 const bg=setInterval(()=>{
   if(qi>=CARS.length){clearInterval(bg);return;}
   makeCover(CARS[qi++]);
@@ -531,7 +514,6 @@ const bg=setInterval(()=>{
 // ===== car page =====
 const cpLoad=document.getElementById('cp-load');
 function openCar(c){
-  mode='car';
   drawer.classList.add('hide');drawer.classList.remove('open');
   document.getElementById('viewer-box').appendChild(stage);
   document.getElementById('carpage').classList.add('on');
@@ -556,10 +538,9 @@ function openCar(c){
   });
 }
 document.getElementById('cp-back').onclick=()=>{
-  mode='hero';
   drawer.classList.remove('hide');
   document.getElementById('carpage').classList.remove('on');
-  document.getElementById('hero-stage').appendChild(stage);
+  document.getElementById('story-1').scrollIntoView({behavior:'smooth'});
   controls.autoRotate=true;
   resize();
   document.getElementById('hero').scrollIntoView({behavior:'smooth'});
